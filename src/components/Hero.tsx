@@ -75,7 +75,10 @@ export default function Hero() {
         >
           <div className="profile-frame">
             <div className="profile-placeholder">
-              <span>SK</span>
+              <img
+                src="/images/seth-profile.png"
+                alt="Seth Kovo I. Gonzales"
+              />
             </div>
           </div>
 

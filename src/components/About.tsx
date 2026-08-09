@@ -7,22 +7,22 @@ const interests = [
   {
     icon: Code2,
     title: "Web Development",
-    text: "Building responsive and functional web applications using modern technologies.",
+    text: "Building responsive web applications using React, JavaScript, PHP, MySQL, and modern web technologies.",
   },
   {
     icon: Camera,
     title: "Photography",
-    text: "Creating visual stories through composition, lighting, and creative photography.",
+    text: "Capturing events and creating compelling images through composition, lighting, and creative direction.",
   },
   {
     icon: Video,
     title: "Videography",
-    text: "Capturing and editing video content for creative and professional projects.",
+    text: "Shooting and editing event highlights, music videos, promotional content, and other creative projects.",
   },
   {
     icon: Palette,
-    title: "Creative Design",
-    text: "Using Adobe Creative Suite for graphics, photo manipulation, and video production.",
+    title: "Creative Production",
+    text: "Creating and refining visual content using Adobe Photoshop, Lightroom, Premiere Pro, After Effects, and Luminar.",
   },
 ];
 
@@ -32,7 +32,7 @@ export default function About() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">ABOUT ME</p>
-          <h2>Technology meets creativity.</h2>
+          <h2>Where technology meets visual creativity.</h2>
         </div>
 
         <div className="about-grid">
@@ -43,19 +43,20 @@ export default function About() {
             viewport={{ once: true }}
           >
             <p>
-              I am an Information Technology graduate with a strong interest
-              in both technology and visual creativity.
+              I’m an Information Technology graduate and Magna Cum Laude with
+              hands-on experience in web development, technical support, and
+              creative production.
             </p>
 
             <p>
-              My experience includes web development, database-driven
-              applications, technical support, photo and video production,
-              graphic design, and digital printing operations.
+              Alongside building web applications and working with technologies
+              like React, JavaScript, PHP, and MySQL, I also work as a photo and
+              video creator, covering weddings, debuts, birthdays, music videos,
+              promotional content, and other events.
             </p>
 
             <p>
-              I enjoy learning new technologies and finding practical ways
-              to combine technical skills with creative problem-solving.
+              I enjoy combining technical problem-solving with visual creativity, from developing functional applications to capturing and producing engaging photo and video content.
             </p>
           </motion.div>
 

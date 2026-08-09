@@ -4,36 +4,36 @@ import { motion } from "motion/react";
 
 const photos = [
   {
-    src: "/images/photo1.jpg",
-    title: "Photography",
+    src: "/images/Photo1.jpg",
+    title: "Wedding Photography",
   },
   {
-    src: "/images/photo2.jpg",
-    title: "Creative Work",
+    src: "/images/Photo2.jpg",
+    title: "Debut & Events",
   },
   {
-    src: "/images/photo3.jpg",
-    title: "Event Coverage",
+    src: "/images/Photo3.jpg",
+    title: "Portrait Photography",
   },
   {
-    src: "/images/photo4.jpg",
-    title: "Portrait",
+    src: "/images/Photo4.jpg",
+    title: "Creative & Promotional",
   },
 ];
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="section">
+    <section className="section section-alt" id="gallery">
       <div className="container">
         <div className="section-heading gallery-heading">
           <div>
             <p className="eyebrow">CREATIVE WORK</p>
-            <h2>Behind the camera.</h2>
+            <h2>Through my lens.</h2>
           </div>
 
           <p>
-            A selection of photography and visual work showcasing my
-            creative side.
+            A selection of photography and visual work from weddings,
+            events, portraits, and creative projects.
           </p>
         </div>
 
