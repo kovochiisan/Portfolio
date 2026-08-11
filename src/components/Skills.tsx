@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, MotionValue } from "motion/react";
 
 import {
   SiCplusplus,
@@ -87,56 +88,217 @@ const skillGroups = [
   },
 ];
 
-export default function Skills() {
+function FloatingSkillPill({
+  skill,
+  index,
+  scrollYProgress,
+}: {
+  skill: (typeof skillGroups)[number]["skills"][number];
+  index: number;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const Icon = skill.icon;
+
+  const yDirection = index % 2 === 0 ? 1 : -1;
+  const xDirection = index % 3 === 0 ? 1 : index % 3 === 1 ? -1 : 0.5;
+
+  const yRange = 12 + (index % 5) * 2;
+  const xRange = 6 + (index % 4) * 2;
+
+  /*
+   * PARALLAX
+   *
+   * The pills continue to move gently while scrolling,
+   * but the movement becomes calmer near the transition.
+   */
+  const yParallax = useTransform(
+    scrollYProgress,
+    [0, 0.7, 1],
+    [-yRange * yDirection, 0, yRange * yDirection]
+  );
+
+  const xParallax = useTransform(
+    scrollYProgress,
+    [0, 0.7, 1],
+    [-xRange * xDirection, 0, xRange * xDirection]
+  );
+
+  /*
+   * SKILLS → PROJECTS TRANSITION
+   *
+   * The pills remain normal for most of the Skills section.
+   * Near the bottom they gradually shrink.
+   */
+  const transitionScale = useTransform(
+    scrollYProgress,
+    [0, 0.65, 0.82, 1],
+    [1, 1, 0.72, 0.18]
+  );
+
+  /*
+   * Gradually fade the pills as Projects approaches.
+   */
+  const transitionOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.65, 0.82, 0.95, 1],
+    [1, 1, 0.75, 0.25, 0]
+  );
+
+  /*
+   * Very subtle blur at the end of the transition.
+   */
+  const transitionBlur = useTransform(
+    scrollYProgress,
+    [0.65, 0.85, 1],
+    [0, 0.5, 2]
+  );
+
   return (
-    <section id="skills" className="section">
+    <motion.span
+      className="skill"
+      variants={{
+        hidden: {
+          opacity: 0,
+          y: 20,
+          scale: 0.95,
+        },
+
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: {
+            duration: 0.6,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        },
+      }}
+      style={{
+        x: xParallax,
+        y: yParallax,
+        scale: transitionScale,
+        opacity: transitionOpacity,
+        filter: transitionBlur,
+      }}
+      whileHover={{
+        scale: 1.05,
+        zIndex: 10,
+      }}
+    >
+      <Icon
+        className="skill-icon"
+        size={17}
+        style={{ color: skill.color }}
+      />
+
+      {skill.name}
+    </motion.span>
+  );
+}
+
+export default function Skills() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  return (
+    <section
+      id="skills"
+      ref={sectionRef}
+      className="section overflow-hidden"
+    >
       <div className="container">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: false,
+            amount: 0.2,
+          }}
+          variants={{
+            hidden: {},
 
-        <div className="skills-heading">
-          <h2>Skills</h2>
+            visible: {
+              transition: {
+                staggerChildren: 0.25,
+              },
+            },
+          }}
+        >
+          {/* Skills Heading */}
+          <motion.div
+            className="skills-heading"
+            variants={{
+              hidden: {
+                opacity: 0,
+                y: -30,
+              },
 
-          <p>
-            A practical mix of creative production, software development, and
-            technical support.
-          </p>
-        </div>
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  duration: 0.9,
+                  ease: [0.22, 1, 0.36, 1],
+                },
+              },
+            }}
+          >
+            <h2>Skills</h2>
 
-        <div className="skills-groups">
-          {skillGroups.map((group, index) => (
-            <motion.div
-              className="skill-group"
-              key={group.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.1,
-              }}
-            >
-              <h3>{group.title}</h3>
+            <p>
+              A practical mix of creative production, software development,
+              and technical support.
+            </p>
+          </motion.div>
 
-              <div className="skills">
-                {group.skills.map((skill) => {
-                  const Icon = skill.icon;
+          {/* Skill Groups */}
+          <div className="skills-groups">
+            {skillGroups.map((group, groupIndex) => {
+              const initialX = groupIndex === 0 ? -60 : 60;
 
-                  return (
-                    <span className="skill" key={skill.name}>
-                      <Icon
-                        className="skill-icon"
-                        size={17}
-                        style={{ color: skill.color }}
+              return (
+                <motion.div
+                  className="skill-group"
+                  key={group.title}
+                  variants={{
+                    hidden: {
+                      opacity: 0,
+                      x: initialX,
+                    },
+
+                    visible: {
+                      opacity: 1,
+                      x: 0,
+                      transition: {
+                        duration: 0.9,
+                        ease: [0.22, 1, 0.36, 1],
+                        staggerChildren: 0.05,
+                        delayChildren: 0.1,
+                      },
+                    },
+                  }}
+                >
+                  <h3>{group.title}</h3>
+
+                  <div className="skills">
+                    {group.skills.map((skill, skillIndex) => (
+                      <FloatingSkillPill
+                        key={skill.name}
+                        skill={skill}
+                        index={skillIndex}
+                        scrollYProgress={scrollYProgress}
                       />
-
-                      {skill.name}
-                    </span>
-                  );
-                })}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
