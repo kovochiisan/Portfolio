@@ -10,32 +10,36 @@ export default function Experience() {
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    handleResize(); // Initial check
+
+    handleResize();
     window.addEventListener("resize", handleResize);
+
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Track scroll position across the experience section to drive the vertical line
+  // Timeline line animation
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start 75%", "end 50%"],
   });
 
-  // Scale vertical line height along the scroll path
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  // Section heading slide-in (Adjusted speed offset)
+  // Heading animation
   const { scrollYProgress: headingScroll } = useScroll({
     target: sectionRef,
-    offset: isMobile
-      ? ["start 100%", "start 50%"] // Slower & smoother on mobile (50% viewport distance)
-      : ["start 85%", "start 20%"], // Smooth range on desktop
+    offset: isMobile ? ["start 100%", "start 50%"] : ["start 85%", "start 20%"],
   });
 
-  const headingX = useTransform(headingScroll, [0, 1], [isMobile ? -40 : -120, 0]);
+  const headingX = useTransform(
+    headingScroll,
+    [0, 1],
+    [isMobile ? -40 : -120, 0],
+  );
+
   const headingOpacity = useTransform(headingScroll, [0, 0.8], [0, 1]);
 
-  // Tags for Spectrum Films
+  // Spectrum Films
   const spectrumTags = [
     "Photography",
     "Videography",
@@ -46,7 +50,7 @@ export default function Experience() {
     "Luminar",
   ];
 
-  // Tags for KJO Prints
+  // KJO Prints
   const kjoTags = [
     "React",
     "Vite",
@@ -60,16 +64,21 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" ref={sectionRef} className="section overflow-hidden">
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="section overflow-hidden"
+    >
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">EXPERIENCE</p>
+
           <motion.h2 style={{ x: headingX, opacity: headingOpacity }}>
             Where I've worked and learned.
           </motion.h2>
         </div>
 
-        {/* Timeline Container */}
+        {/* Timeline */}
         <div
           className="timeline-wrapper"
           style={{
@@ -80,7 +89,7 @@ export default function Experience() {
             paddingRight: isMobile ? "4px" : "0px",
           }}
         >
-          {/* Growing Vertical Line - White in dark mode, dark in light mode via var(--foreground) */}
+          {/* Growing Timeline Line */}
           <motion.div
             className="timeline-line"
             style={{
@@ -98,7 +107,9 @@ export default function Experience() {
             }}
           />
 
-          {/* Spectrum Films */}
+          {/* =========================
+              SPECTRUM FILMS
+          ========================== */}
           <div
             style={{
               position: "relative",
@@ -106,7 +117,7 @@ export default function Experience() {
               paddingLeft: isMobile ? "16px" : "24px",
             }}
           >
-            {/* Timeline Bullet Node */}
+            {/* Timeline Node */}
             <motion.div
               className="timeline-node"
               initial={{ scale: 0, opacity: 0 }}
@@ -132,7 +143,10 @@ export default function Experience() {
               initial={{ opacity: 0, x: isMobile ? 30 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false, margin: "-50px" }}
-              transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
+              transition={{
+                duration: 0.6,
+                ease: [0.215, 0.61, 0.355, 1],
+              }}
               style={{ width: "100%" }}
             >
               <div className="experience-icon">
@@ -143,7 +157,8 @@ export default function Experience() {
                 <div className="experience-header">
                   <div>
                     <h3>Spectrum Films</h3>
-                    <p className="role">Photo & Video Creator</p>
+
+                    <p className="role">Co-Founder · Photo & Video Creator</p>
                   </div>
 
                   <div className="experience-meta">
@@ -161,29 +176,37 @@ export default function Experience() {
 
                 <ul>
                   <li>
-                    Capture and edit photo and video content for weddings,
-                    debut celebrations, birthdays, school projects, music videos,
-                    promotional videos, and other events.
+                    Co-founded a creative group specializing in photography and
+                    videography for weddings, debut celebrations, birthdays,
+                    school projects, music videos, promotional videos, and other
+                    events.
                   </li>
+
+                  <li>
+                    Capture and produce photo and video content based on client
+                    requirements, concepts, and event needs.
+                  </li>
+
                   <li>
                     Handle event coverage, including camera operation, shot
-                    composition, and capturing footage according to project
-                    requirements.
+                    composition, and footage organization.
                   </li>
+
                   <li>
-                    Edit photographs using Adobe Lightroom, Adobe Photoshop,
-                    and Luminar, including color correction, exposure adjustments,
+                    Edit photographs using Adobe Lightroom, Adobe Photoshop, and
+                    Luminar, including color correction, exposure adjustments,
                     retouching, and image enhancement.
                   </li>
+
                   <li>
                     Edit videos using Adobe Premiere Pro and Adobe After Effects
                     for event highlights, promotional content, music videos,
                     recaps, and other projects.
                   </li>
+
                   <li>
-                    Collaborate with clients and team members regarding concepts,
-                    shot requirements, editing preferences, revisions, and
-                    deadlines.
+                    Collaborate with clients and team members on concepts, shot
+                    requirements, editing preferences, revisions, and deadlines.
                   </li>
                 </ul>
 
@@ -205,10 +228,21 @@ export default function Experience() {
                     <motion.span
                       key={tag}
                       variants={{
-                        hidden: { opacity: 0, y: 12, scale: 0.9 },
-                        visible: { opacity: 1, y: 0, scale: 1 },
+                        hidden: {
+                          opacity: 0,
+                          y: 12,
+                          scale: 0.9,
+                        },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                        },
                       }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      transition={{
+                        duration: 0.3,
+                        ease: "easeOut",
+                      }}
                     >
                       {tag}
                     </motion.span>
@@ -218,14 +252,16 @@ export default function Experience() {
             </motion.div>
           </div>
 
-          {/* KJO Prints & Advertising Solutions */}
+          {/* =========================
+              KJO PRINTS
+          ========================== */}
           <div
             style={{
               position: "relative",
               paddingLeft: isMobile ? "16px" : "24px",
             }}
           >
-            {/* Timeline Bullet Node */}
+            {/* Timeline Node */}
             <motion.div
               className="timeline-node"
               initial={{ scale: 0, opacity: 0 }}
@@ -251,7 +287,10 @@ export default function Experience() {
               initial={{ opacity: 0, x: isMobile ? -30 : -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false, margin: "-50px" }}
-              transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
+              transition={{
+                duration: 0.6,
+                ease: [0.215, 0.61, 0.355, 1],
+              }}
               style={{ width: "100%" }}
             >
               <div className="experience-icon">
@@ -262,6 +301,7 @@ export default function Experience() {
                 <div className="experience-header">
                   <div>
                     <h3>KJO Prints & Advertising Solutions</h3>
+
                     <p className="role">IT Intern</p>
                   </div>
 
@@ -280,22 +320,26 @@ export default function Experience() {
 
                 <ul>
                   <li>
-                    Developed a responsive frontend prototype for the company
-                    website using React, Vite, and Tailwind CSS.
+                    Developed a responsive company website prototype using
+                    React, Vite, and Tailwind CSS.
                   </li>
+
                   <li>
-                    Created digital graphics and multimedia assets using Adobe
-                    Photoshop, Adobe Illustrator, Adobe Premiere Pro, and Adobe
-                    After Effects.
+                    Created and edited multimedia content using Adobe Photoshop,
+                    Adobe Illustrator, Adobe Premiere Pro, and Adobe After
+                    Effects.
                   </li>
+
                   <li>
                     Provided technical support by troubleshooting hardware and
-                    software issues and installing/configuring computer systems,
-                    applications, and peripherals.
+                    software issues and configuring computers, applications, and
+                    peripherals.
                   </li>
+
                   <li>
-                    Assisted with digital printing operations, including DTF/UV
-                    printing, laminating, sticker cutting, and die-cut preparation.
+                    Assisted with digital production operations, including
+                    DTF/UV printing, laminating, sticker cutting, and die-cut
+                    preparation.
                   </li>
                 </ul>
 

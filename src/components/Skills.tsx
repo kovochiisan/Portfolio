@@ -114,13 +114,13 @@ function FloatingSkillPill({
   const yParallax = useTransform(
     scrollYProgress,
     [0, 0.7, 1],
-    [-yRange * yDirection, 0, yRange * yDirection]
+    [-yRange * yDirection, 0, yRange * yDirection],
   );
 
   const xParallax = useTransform(
     scrollYProgress,
     [0, 0.7, 1],
-    [-xRange * xDirection, 0, xRange * xDirection]
+    [-xRange * xDirection, 0, xRange * xDirection],
   );
 
   /*
@@ -132,7 +132,7 @@ function FloatingSkillPill({
   const transitionScale = useTransform(
     scrollYProgress,
     [0, 0.65, 0.82, 1],
-    [1, 1, 0.72, 0.18]
+    [1, 1, 0.72, 0.18],
   );
 
   /*
@@ -141,7 +141,7 @@ function FloatingSkillPill({
   const transitionOpacity = useTransform(
     scrollYProgress,
     [0, 0.65, 0.82, 0.95, 1],
-    [1, 1, 0.75, 0.25, 0]
+    [1, 1, 0.75, 0.25, 0],
   );
 
   /*
@@ -150,7 +150,7 @@ function FloatingSkillPill({
   const transitionBlur = useTransform(
     scrollYProgress,
     [0.65, 0.85, 1],
-    [0, 0.5, 2]
+    [0, 0.5, 2],
   );
 
   return (
@@ -185,11 +185,7 @@ function FloatingSkillPill({
         zIndex: 10,
       }}
     >
-      <Icon
-        className="skill-icon"
-        size={17}
-        style={{ color: skill.color }}
-      />
+      <Icon className="skill-icon" size={17} style={{ color: skill.color }} />
 
       {skill.name}
     </motion.span>
@@ -205,11 +201,7 @@ export default function Skills() {
   });
 
   return (
-    <section
-      id="skills"
-      ref={sectionRef}
-      className="section overflow-hidden"
-    >
+    <section id="skills" ref={sectionRef} className="section overflow-hidden">
       <div className="container">
         <motion.div
           initial="hidden"
@@ -250,8 +242,8 @@ export default function Skills() {
             <h2>Skills</h2>
 
             <p>
-              A practical mix of creative production, software development,
-              and technical support.
+              A practical mix of creative production, software development, and
+              technical support.
             </p>
           </motion.div>
 

@@ -9,11 +9,7 @@ import {
   useTransform,
   useScroll,
 } from "motion/react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Mail,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -29,73 +25,41 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const backgroundY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", "25%"]
-  );
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
 
-  const backgroundScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, 1.15]
-  );
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
   // Text fades upward on scroll
   const textY = useTransform(
     scrollYProgress,
     [0, 0.7, 1],
-    ["0px", "-60px", "-120px"]
+    ["0px", "-60px", "-120px"],
   );
 
-  const textOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.6],
-    [1, 0]
-  );
+  const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   // Portrait image moves upward quickly as the section exits
   const profileY = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    ["0px", "-80px", "-260px"]
+    ["0px", "-80px", "-260px"],
   );
 
-  const profileRotate = useTransform(
-    scrollYProgress,
-    [0, 0.35, 1],
-    [3, 0, -2]
-  );
+  const profileRotate = useTransform(scrollYProgress, [0, 0.35, 1], [3, 0, -2]);
 
   const profileScale = useTransform(
     scrollYProgress,
     [0, 0.35, 1],
-    [1, 0.98, 0.9]
+    [1, 0.98, 0.9],
   );
 
-  const cardY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0px", "-180px"]
-  );
+  const cardY = useTransform(scrollYProgress, [0, 1], ["0px", "-180px"]);
 
-  const cardRotate = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, 10]
-  );
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
 
-  const orbOneY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0px", "220px"]
-  );
+  const orbOneY = useTransform(scrollYProgress, [0, 1], ["0px", "220px"]);
 
-  const orbTwoY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0px", "-180px"]
-  );
+  const orbTwoY = useTransform(scrollYProgress, [0, 1], ["0px", "-180px"]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -110,33 +74,15 @@ export default function Hero() {
     damping: 20,
   });
 
-  const profileMouseX = useTransform(
-    smoothMouseX,
-    [-1, 1],
-    [-12, 12]
-  );
+  const profileMouseX = useTransform(smoothMouseX, [-1, 1], [-12, 12]);
 
-  const profileMouseY = useTransform(
-    smoothMouseY,
-    [-1, 1],
-    [-12, 12]
-  );
+  const profileMouseY = useTransform(smoothMouseY, [-1, 1], [-12, 12]);
 
-  const cardMouseX = useTransform(
-    smoothMouseX,
-    [-1, 1],
-    [-20, 20]
-  );
+  const cardMouseX = useTransform(smoothMouseX, [-1, 1], [-20, 20]);
 
-  const cardMouseY = useTransform(
-    smoothMouseY,
-    [-1, 1],
-    [-20, 20]
-  );
+  const cardMouseY = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
 
-  const handleMouseMove = (
-    event: MouseEvent<HTMLElement>
-  ) => {
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -223,10 +169,9 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description">
-            IT graduate and Magna Cum Laude with
-            hands-on experience in web development,
-            technical support, photo and video
-            production, and creative design.
+            IT graduate and Magna Cum Laude with hands-on experience in web
+            development, technical support, photo and video production, and
+            creative design.
           </p>
 
           <div className="hero-buttons">
@@ -275,9 +220,7 @@ export default function Hero() {
                 scale: 0.95,
               }}
             >
-              <span className="github-icon">
-                GH
-              </span>
+              <span className="github-icon">GH</span>
             </motion.a>
 
             <motion.a

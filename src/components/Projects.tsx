@@ -15,8 +15,7 @@ import Image from "next/image";
 const projects = [
   {
     number: "01",
-    title:
-      "Smart Solar Monitoring and Control System for Off-grid Communities",
+    title: "Smart Solar Monitoring and Control System for Off-grid Communities",
     description:
       "An IoT-based solar monitoring and control system developed as a capstone project for off-grid communities. The system monitors solar and battery parameters, provides automated load control, and supports real-time data transmission and notifications.",
     image: "/images/SmartSolarLogo.jpg",
@@ -33,17 +32,11 @@ const projects = [
   },
   {
     number: "02",
-    title:
-      "KJO Prints and Advertising Solutions Website Frontend Prototype",
+    title: "KJO Prints and Advertising Solutions Website Frontend Prototype",
     description:
       "A responsive company website frontend prototype developed during an IT internship for a printing and advertising company, built to present the company's services and digital presence.",
     image: "/images/Kjo.jpg",
-    technologies: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "JavaScript",
-    ],
+    technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     github: "https://github.com/kovochiisan",
   },
 ];
@@ -101,21 +94,13 @@ function ProjectCard({
    * to create depth.
    */
 
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [80, 0, -30]
-  );
+  const imageY = useTransform(scrollYProgress, [0, 0.5, 1], [80, 0, -30]);
 
   /*
    * TEXT PARALLAX
    */
 
-  const textY = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [30, 0, -10]
-  );
+  const textY = useTransform(scrollYProgress, [0, 0.5, 1], [30, 0, -10]);
 
   /*
    * MOUSE PARALLAX
@@ -136,16 +121,12 @@ function ProjectCard({
     mass: 0.5,
   });
 
-  const handleMouseMove = (
-    event: React.MouseEvent<HTMLDivElement>
-  ) => {
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
 
-    const x =
-      ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
 
-    const y =
-      ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
 
     mouseX.set(x);
     mouseY.set(y);
@@ -231,19 +212,13 @@ function ProjectCard({
       >
         {/* PROJECT NUMBER */}
 
-        <motion.span
-          className="project-number"
-          variants={itemVariants}
-        >
+        <motion.span className="project-number" variants={itemVariants}>
           PROJECT {project.number}
         </motion.span>
 
         {/* TECHNOLOGY STACK */}
 
-        <motion.div
-          className="project-stack"
-          variants={itemVariants}
-        >
+        <motion.div className="project-stack" variants={itemVariants}>
           {project.technologies.map((technology) => (
             <span key={technology}>{technology}</span>
           ))}
@@ -252,16 +227,12 @@ function ProjectCard({
         {/* PROJECT TITLE */}
 
         <div className="project-title-mask">
-          <motion.h3 variants={itemVariants}>
-            {project.title}
-          </motion.h3>
+          <motion.h3 variants={itemVariants}>{project.title}</motion.h3>
         </div>
 
         {/* DESCRIPTION */}
 
-        <motion.p variants={itemVariants}>
-          {project.description}
-        </motion.p>
+        <motion.p variants={itemVariants}>{project.description}</motion.p>
 
         {/* PROJECT LINK */}
 
@@ -292,22 +263,18 @@ export default function Projects() {
    * PROJECTS HEADING ENTRANCE
    */
 
-  const headingY = useTransform(
-    scrollYProgress,
-    [0, 0.18, 0.38],
-    [60, 20, 0]
-  );
+  const headingY = useTransform(scrollYProgress, [0, 0.18, 0.38], [60, 20, 0]);
 
   const headingOpacity = useTransform(
     scrollYProgress,
     [0, 0.15, 0.35],
-    [0, 0.5, 1]
+    [0, 0.5, 1],
   );
 
   const headingScale = useTransform(
     scrollYProgress,
     [0, 0.2, 0.4],
-    [0.92, 0.97, 1]
+    [0.92, 0.97, 1],
   );
 
   /*
@@ -317,14 +284,10 @@ export default function Projects() {
   const eyebrowOpacity = useTransform(
     scrollYProgress,
     [0.05, 0.2, 0.35],
-    [0, 0.5, 1]
+    [0, 0.5, 1],
   );
 
-  const eyebrowY = useTransform(
-    scrollYProgress,
-    [0.05, 0.35],
-    [25, 0]
-  );
+  const eyebrowY = useTransform(scrollYProgress, [0.05, 0.35], [25, 0]);
 
   /*
    * PROJECTS EXIT
@@ -338,20 +301,16 @@ export default function Projects() {
   const projectsExitOpacity = useTransform(
     scrollYProgress,
     [0.62, 0.78, 0.95],
-    [1, 0.8, 0.35]
+    [1, 0.8, 0.35],
   );
 
   const projectsExitScale = useTransform(
     scrollYProgress,
     [0.62, 0.78, 0.95],
-    [1, 0.97, 0.93]
+    [1, 0.97, 0.93],
   );
 
-  const projectsExitY = useTransform(
-    scrollYProgress,
-    [0.62, 0.95],
-    [0, -25]
-  );
+  const projectsExitY = useTransform(scrollYProgress, [0.62, 0.95], [0, -25]);
 
   return (
     <section
@@ -394,11 +353,7 @@ export default function Projects() {
 
         <div className="projects-list">
           {projects.map((project, index) => (
-            <ProjectCard
-              key={project.number}
-              project={project}
-              index={index}
-            />
+            <ProjectCard key={project.number} project={project} index={index} />
           ))}
         </div>
 
@@ -410,12 +365,12 @@ export default function Projects() {
             opacity: useTransform(
               scrollYProgress,
               [0.72, 0.9, 1],
-              [0, 0.25, 0]
+              [0, 0.25, 0],
             ),
             scale: useTransform(
               scrollYProgress,
               [0.72, 0.9, 1],
-              [0.95, 1, 0.95]
+              [0.95, 1, 0.95],
             ),
           }}
         />

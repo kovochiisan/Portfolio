@@ -7,25 +7,25 @@ const interests = [
   {
     icon: Code2,
     title: "Web Development",
-    text: "Building responsive web applications using React, JavaScript, PHP, MySQL, and modern web technologies.",
+    text: "Building responsive and modern web applications using React, Next.js, JavaScript, PHP, MySQL, Tailwind CSS, and Vercel.",
     xOffset: -50,
   },
   {
     icon: Camera,
     title: "Photography",
-    text: "Capturing events and creating compelling images through composition, lighting, and creative direction.",
+    text: "Capturing weddings, debuts, birthdays, and other events with a focus on composition, lighting, and storytelling.",
     xOffset: 50,
   },
   {
     icon: Video,
     title: "Videography",
-    text: "Shooting and editing event highlights, music videos, promotional content, and other creative projects.",
+    text: "Producing event highlights, music videos, promotional content, and creative projects from shooting through final edit.",
     xOffset: -50,
   },
   {
     icon: Palette,
     title: "Creative Production",
-    text: "Creating and refining visual content using Adobe Photoshop, Lightroom, Premiere Pro, After Effects, and Luminar.",
+    text: "Creating and refining visual content using Lightroom, Photoshop, Luminar, Premiere Pro, and After Effects.",
     xOffset: 50,
   },
 ];
@@ -33,9 +33,9 @@ const interests = [
 const headingLines = ["Where technology meets", "visual creativity."];
 
 const paragraphs = [
-  "I’m an Information Technology graduate and Magna Cum Laude with hands-on experience in web development, technical support, and creative production.",
-  "Alongside building web applications and working with technologies like React, JavaScript, PHP, and MySQL, I also work as a photo and video creator, covering weddings, debuts, birthdays, music videos, promotional content, and other events.",
-  "I enjoy combining technical problem-solving with visual creativity, from developing functional applications to capturing and producing engaging photo and video content.",
+  "I’m an Information Technology graduate and Magna Cum Laude with experience in web development, technical support, photo/video production, and editing.",
+  "I’m also the co-founder of Spectrum Films, a creative group where I’ve spent several years producing photo and video content for weddings, debuts, birthdays, music videos, promotional projects, and other events.",
+  "I enjoy bringing technology and creativity together — from building modern web applications with Next.js to capturing and producing visual stories through photography and videography.",
 ];
 
 export default function About() {
@@ -44,6 +44,7 @@ export default function About() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">ABOUT ME</p>
+
           <h2>
             {headingLines.map((line, index) => (
               <div
@@ -115,6 +116,7 @@ export default function About() {
                   >
                     <Icon size={26} />
                   </motion.div>
+
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </motion.div>

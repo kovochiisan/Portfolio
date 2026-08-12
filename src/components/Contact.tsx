@@ -90,9 +90,8 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            Whether you need a creative collaborator, a junior IT
-            professional, or help bringing a project to life, feel free to
-            reach out.
+            Whether you need a creative collaborator, a junior IT professional,
+            or help bringing a project to life, feel free to reach out.
           </motion.p>
 
           <motion.div

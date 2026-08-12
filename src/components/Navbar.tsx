@@ -31,10 +31,7 @@ export default function Navbar() {
 
     document.documentElement.classList.toggle("light", nextMode);
 
-    localStorage.setItem(
-      "theme",
-      nextMode ? "light" : "dark"
-    );
+    localStorage.setItem("theme", nextMode ? "light" : "dark");
 
     setLightMode(nextMode);
   }
@@ -42,7 +39,6 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container nav-container">
-
         <a href="#home" className="logo">
           SK<span>.</span>
         </a>
@@ -56,27 +52,16 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-
           {/* Theme Toggle */}
           <button
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={
-              lightMode
-                ? "Switch to dark mode"
-                : "Switch to light mode"
+              lightMode ? "Switch to dark mode" : "Switch to light mode"
             }
-            title={
-              lightMode
-                ? "Switch to dark mode"
-                : "Switch to light mode"
-            }
+            title={lightMode ? "Switch to dark mode" : "Switch to light mode"}
           >
-            {lightMode ? (
-              <Moon size={18} />
-            ) : (
-              <Sun size={18} />
-            )}
+            {lightMode ? <Moon size={18} /> : <Sun size={18} />}
           </button>
 
           {/* Mobile Menu */}
@@ -87,27 +72,18 @@ export default function Navbar() {
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
-
         </div>
       </div>
 
       {open && (
         <nav className="mobile-nav">
-
           {links.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
+            <a key={link.name} href={link.href} onClick={() => setOpen(false)}>
               {link.name}
             </a>
           ))}
 
-          <button
-            className="mobile-theme-button"
-            onClick={toggleTheme}
-          >
+          <button className="mobile-theme-button" onClick={toggleTheme}>
             {lightMode ? (
               <>
                 <Moon size={17} />
@@ -120,7 +96,6 @@ export default function Navbar() {
               </>
             )}
           </button>
-
         </nav>
       )}
     </header>

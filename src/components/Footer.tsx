@@ -22,17 +22,11 @@ export default function Footer() {
             <span className="github-icon">GH</span>
           </a>
 
-          <a
-            href="mailto:sethkovog@gmail.com"
-            aria-label="Email"
-          >
+          <a href="mailto:sethkovog@gmail.com" aria-label="Email">
             <Mail size={19} />
           </a>
 
-          <a
-            href="#home"
-            aria-label="Back to top"
-          >
+          <a href="#home" aria-label="Back to top">
             <ArrowUp size={19} />
           </a>
         </div>
