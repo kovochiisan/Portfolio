@@ -176,7 +176,7 @@ export default function Hero() {
 
           <div className="hero-buttons">
             <motion.a
-              href="#projects"
+              href="#shortform-reel"
               className="button button-primary"
               whileHover={{
                 y: -4,

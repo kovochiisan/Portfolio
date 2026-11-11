@@ -343,7 +343,7 @@ export default function Projects() {
               y: eyebrowY,
             }}
           >
-            SELECTED WORK
+            TECHNICAL PROJECTS
           </motion.p>
 
           <h2>Projects I've built.</h2>

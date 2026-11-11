@@ -10,6 +10,7 @@ const links = [
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Gallery", href: "#gallery" },
+  { name: "Showreel", href: "#shortform-reel" },
   { name: "Contact", href: "#contact" },
 ];
 
