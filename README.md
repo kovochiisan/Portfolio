@@ -1,75 +1,155 @@
 <div align="center">
 
-# ⚡ Seth Kovo I. Gonzales — Portfolio
+# Seth Kovo I. Gonzales — Portfolio
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![Motion](https://img.shields.io/badge/Motion-Animation-purple?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Motion](https://img.shields.io/badge/Motion-Animation-purple?style=for-the-badge)](https://motion.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-_IT Graduate • Magna Cum Laude • Full-Stack Developer & Creative Creator_
+**Real Estate Video Editor • AI Ad Creator • Magna Cum Laude IT Graduate**
+
+[Visit Live Portfolio](https://kovochiisan.vercel.app/)
 
 </div>
 
 ---
 
-## 🚀 About the Project
+## About
 
-A high-performance, fully responsive personal portfolio website featuring smooth scroll animations, interactive video galleries, custom parallax effects, and dark/light theme switching. Built to showcase both technical software/IoT engineering builds and professional creative work (photography & high-retention short-form video editing).
+A personal portfolio showcasing real estate video editing, high-retention long-form and short-form content, AI-powered ads designed to sell, photography, videography, and technical projects. The website combines a responsive single-page layout with interactive media galleries, scroll-driven animations, mouse-tracking parallax, and dark/light themes.
 
----
+## Technology Stack
 
-## 🛠️ Built With
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 (App Router) | Application framework |
+| React 19 | Interactive components |
+| TypeScript 5 | Typed application code |
+| Tailwind CSS 4 and custom CSS | Styling and responsive layouts |
+| Motion (`motion/react`) | Animation and scroll effects |
+| Lucide React | Interface icons |
+| Vercel | Website deployment |
 
-- **Framework:** [Next.js](https://nextjs.org) 16 (App Router)
-- **Styling:** Tailwind CSS 4 & custom global CSS
-- **Animations:** Motion (`motion/react`)
-- **Icons:** [Lucide React](https://lucide.dev)
+## Website Features
 
----
+- **Hero and About:** Professional introduction, academic background, creative skills, and parallax effects.
+- **Experience and Skills:** Animated experience timeline and technical and creative capabilities.
+- **Projects:** Featured software, web development, and IoT work.
+- **Creative Gallery:** Photography and video samples with inline category filters and automatic pagination.
+- **Short-Form Showreel:** Vertical AI ad and real estate video samples with category filtering and autoplay previews.
+- **Resume and Contact:** Downloadable PDF resume, email and telephone links, and GitHub access.
+- **Navigation and themes:** Active section indicator, mobile menu, and locally saved dark/light preference.
+- **Media and accessibility:** Viewport-aware playback, pagination that pauses during interaction, mobile video controls, keyboard focus indicators, reduced-motion handling, and video error states.
+- **SEO:** Page metadata, canonical URL, Open Graph sharing image, sitemap, and robots.txt.
 
-## 📁 Sections & Features
+## Creative Portfolio
 
-- **Hero:** Interactive mouse-tracking parallax layout with dynamic profile framing and quick navigation.
-- **Technical Projects:** Showcases KOVOSFX, the Smart Solar Monitoring System, and the KJO website frontend prototype.
-- **Creative Gallery:** Curated photography and cinematic video production work with auto-advancing pagination and modal filters.
-- **Short-Form & AI Ads Showreel:** Dedicated vertical video showcase featuring **AI Ads** (Fitness, Skincare, Limberwise Adjustable Knee Sleeve, Podcast Wellness) and **Real Estate Shorts** (Dove Canyon & Beverly Hills walkthroughs).
-- **Experience & Resume:** Academic background (Magna Cum Laude, CTU Tuburan) and professional internship milestones.
+The creative gallery currently lists 12 photographs and 8 video samples, covering events, portraits, aerial photography, promotional content, and film production.
 
----
+The short-form showreel currently lists eight video entries, split between two categories:
 
-## 🎧 Featured Project — KOVOSFX
+| AI Ads | Real Estate Shorts |
+| --- | --- |
+| Fitness AI Ad | Dove Canyon Lifestyle Real Estate |
+| Wellness Podcast UGC | Beverly Hills Property Walkthrough |
+| Skincare AI Ad | Dove Canyon Real Estate Drive-Through |
+| Limberwise Adjustable Knee Sleeve — AI Ad | Neighborhood & Lifestyle Spotlight |
 
-A local sound effects management extension for Adobe Premiere Pro, released as a Windows beta. Includes a custom folder picker, virtualized browsing, interactive audio waveforms, favorites, preview settings, cache management, and automatic audio-track selection.
+These names reflect the configured showreel titles. Each page displays up to four items. Automatic pagination runs every five seconds in the creative gallery and every 5.5 seconds in the showreel when interaction and visibility conditions permit.
 
-**Stack:** React, Vite, Tailwind CSS, Node.js, FFmpeg, Adobe CEP & ExtendScript.
+## Professional Experience
+
+| Organization | Role | Period |
+| --- | --- | --- |
+| Finrow Realty Estates | Freelance Real Estate Video Editor | Aug 2026 – Present |
+| Spectrum Films | Co-Founder · Photo & Video Creator | 2022 – Present |
+| KJO Prints & Advertising Solutions | IT Intern | Feb 2026 – May 2026 |
+
+**Education:** Information Technology graduate, Magna Cum Laude — Cebu Technological University, Tuburan Campus.
+
+## Featured Technical Projects
+
+### KOVOSFX — Sound Effects for Premiere Pro
+
+A local sound effects management extension for Adobe Premiere Pro, released as a Windows beta. Features include a custom folder picker, virtualized browsing, interactive audio waveforms, favorites, preview settings, cache management, and automatic audio-track selection.
+
+**Stack:** React, Vite, Tailwind CSS, Node.js, FFmpeg, Adobe CEP, and ExtendScript.
 
 [Source code](https://github.com/kovochiisan/kovosfx) · [Download v0.3.0-beta](https://github.com/kovochiisan/kovosfx/releases/tag/v0.3.0-beta)
 
-The beta is unsigned and requires a compatible Premiere Pro CEP installation. See the project release for setup instructions.
+The beta is unsigned and requires a compatible Premiere Pro CEP installation. See the release for setup instructions.
 
----
+### Smart Solar Monitoring and Control System for Off-grid Communities
 
-## 📦 Getting Started
+An IoT capstone project for monitoring and controlling off-grid solar power systems.
 
-Clone the repository and run the development server locally:
+### KJO Prints and Advertising Solutions Website Frontend Prototype
+
+A website frontend prototype for a printing and advertising business.
+
+## Getting Started
+
+Install Node.js and npm compatible with the project's Next.js version, then run:
 
 ```bash
-# Clone the repository
 git clone https://github.com/kovochiisan/Portfolio.git
 cd Portfolio
-
-# Install dependencies
 npm install
-
-# Run the dev server
 npm run dev
 ```
 
-## Maintenance
+Open [http://localhost:3000](http://localhost:3000).
 
-Original homepage structure, animated galleries, and autoplay previews are retained. Preview playback and automatic pagination suspend when offscreen or when the tab is hidden; pagination also suspends when users focus the gallery or select a video. Use the original pagination controls to select another page; leaving the section also clears the selected-video hold. Visitors who prefer reduced motion receive static content and can manually play videos.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-Optional media optimization (requires FFmpeg on PATH or FFMPEG_PATH): `node scripts/optimize-media.mjs --export`. This exports review copies to a sibling directory without touching the originals. Review quality and copy back only approved smaller files. No actual media files or resume PDF are modified in this update.
+Use `npm start` after a successful production build.
 
-Before merging: run `npm run lint`, `npx tsc --noEmit`, and `npm run build`; verify the preview, gallery playback and pagination, mobile controls, contact links, theme toggle and accessibility.
+## Updating Portfolio Media
+
+Media is managed manually. There is no automatic import or generated catalog.
+
+| Content | Asset location | Component |
+| --- | --- | --- |
+| Photography | `public/images/` | `src/components/Gallery.tsx` |
+| Creative videos | `public/videos/` | `src/components/Gallery.tsx` |
+| Short-form videos | `public/videos/` | `src/components/ShortFormReels.tsx` |
+| Resume | `public/Seth-Kovo-Gonzales-Resume.pdf` | `src/components/Resume.tsx` |
+
+To add a short-form video, copy the MP4 to `public/videos/` and add an entry to the existing `reelItems` array in `ShortFormReels.tsx`. For example:
+
+```tsx
+{
+  src: "/videos/Short9.mp4",
+  title: "Example AI Product Ad",
+  category: "ai-ads",
+},
+```
+
+Use `ai-ads` for AI advertising samples and `realestate` for real estate videos. Edit the `title` field to rename a video, and reorder the array to change its position. The showreel calculates pagination automatically from the array.
+
+For the creative gallery, add entries to its `mediaItems` array using the correct asset path, title, and `photo` or `video` type. Review changes locally before committing and publishing. Only publish media you have permission to showcase.
+
+## Maintenance and Media Optimization
+
+Video previews are designed to pause outside the viewport or when the browser tab is hidden. Pagination pauses during hovering, keyboard focus, or video selection; changing pages manually or leaving the section clears the selected-video hold. Reduced-motion preferences disable automatic pagination and preview autoplay.
+
+An optional offline FFmpeg script is available for creating compressed review copies of the MP4 files in `public/videos/`:
+
+```bash
+node scripts/optimize-media.mjs --export
+```
+
+FFmpeg must be on PATH or configured through `FFMPEG_PATH`. The script writes to a sibling `Portfolio-optimized-videos` folder, skips existing outputs, and does not overwrite the originals. Its 1080 × 1080 bounding box reduces vertical video resolution as well as landscape video resolution. Review quality and file size before replacing any assets.
+
+Before publishing changes, check lint, TypeScript, production build, mobile layout, theme switching, contact links, video playback, and pagination. Actual loading performance depends on media size, network connection, and device; no benchmark scores are claimed here.
+
+---
+
+[Live Portfolio](https://kovochiisan.vercel.app/) · [GitHub](https://github.com/kovochiisan)
