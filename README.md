@@ -2,10 +2,10 @@
 
 # ⚡ Seth Kovo I. Gonzales — Portfolio
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![Motion](https://img.shields.io/badge/Motion-Animation-purple?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
 _IT Graduate • Magna Cum Laude • Full-Stack Developer & Creative Creator_
 
@@ -21,8 +21,8 @@ A high-performance, fully responsive personal portfolio website featuring smooth
 
 ## 🛠️ Built With
 
-- **Framework:** [Next.js](https://nextjs.org) (App Router)
-- **Styling:** Tailwind CSS & Custom CSS Modules
+- **Framework:** [Next.js](https://nextjs.org) 16 (App Router)
+- **Styling:** Tailwind CSS 4 & custom global CSS
 - **Animations:** Motion (`motion/react`)
 - **Icons:** [Lucide React](https://lucide.dev)
 
@@ -31,10 +31,22 @@ A high-performance, fully responsive personal portfolio website featuring smooth
 ## 📁 Sections & Features
 
 - **Hero:** Interactive mouse-tracking parallax layout with dynamic profile framing and quick navigation.
-- **Technical Projects:** Showcases full-stack and IoT development work (e.g., Smart Solar Monitoring System & Frontend Prototypes).
+- **Technical Projects:** Showcases KOVOSFX, the Smart Solar Monitoring System, and the KJO website frontend prototype.
 - **Creative Gallery:** Curated photography and cinematic video production work with auto-advancing pagination and modal filters.
 - **Short-Form & AI UGC Showreel:** Dedicated vertical video showcase featuring **AI UGC Ads** (Fitness, Skincare, Hair Serum, Podcast Wellness) and **Real Estate Shorts** (Dove Canyon & Beverly Hills walkthroughs).
 - **Experience & Resume:** Academic background (Magna Cum Laude, CTU Tuburan) and professional internship milestones.
+
+---
+
+## 🎧 Featured Project — KOVOSFX
+
+A local sound effects management extension for Adobe Premiere Pro, released as a Windows beta. Includes a custom folder picker, virtualized browsing, interactive audio waveforms, favorites, preview settings, cache management, and automatic audio-track selection.
+
+**Stack:** React, Vite, Tailwind CSS, Node.js, FFmpeg, Adobe CEP & ExtendScript.
+
+[Source code](https://github.com/kovochiisan/kovosfx) · [Download v0.3.0-beta](https://github.com/kovochiisan/kovosfx/releases/tag/v0.3.0-beta)
+
+The beta is unsigned and requires a compatible Premiere Pro CEP installation. See the project release for setup instructions.
 
 ---
 
@@ -44,7 +56,8 @@ Clone the repository and run the development server locally:
 
 ```bash
 # Clone the repository
-git clone [https://github.com/kovochiisan/portfolio.git](https://github.com/kovochiisan/portfolio.git)
+git clone https://github.com/kovochiisan/Portfolio.git
+cd Portfolio
 
 # Install dependencies
 npm install

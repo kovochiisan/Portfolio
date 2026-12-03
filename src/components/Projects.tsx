@@ -12,9 +12,39 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-const projects = [
+type Project = {
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  github: string;
+  release?: string;
+  status?: string;
+};
+
+const projects: Project[] = [
   {
     number: "01",
+    title: "KOVOSFX — Sound Effects for Premiere Pro",
+    description:
+      "A published Windows beta extension built to streamline professional sound design and video editing. Browse local sound libraries with virtualized scrolling, preview interactive FFmpeg waveforms, save favorites, and place audio at the playhead on an available track. Built by an editor, for editors.",
+    image: "/images/kovosfx-cover.svg",
+    technologies: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "FFmpeg",
+      "Adobe CEP",
+      "ExtendScript",
+    ],
+    github: "https://github.com/kovochiisan/kovosfx",
+    release: "https://github.com/kovochiisan/kovosfx/releases/tag/v0.3.0-beta",
+    status: "Published beta · v0.3.0",
+  },
+  {
+    number: "02",
     title: "Smart Solar Monitoring and Control System for Off-grid Communities",
     description:
       "An IoT-based solar monitoring and control system developed as a capstone project for off-grid communities. The system monitors solar and battery parameters, provides automated load control, and supports real-time data transmission and notifications.",
@@ -31,7 +61,7 @@ const projects = [
     github: "https://github.com/kovochiisan",
   },
   {
-    number: "02",
+    number: "03",
     title: "KJO Prints and Advertising Solutions Website Frontend Prototype",
     description:
       "A responsive company website frontend prototype developed during an IT internship for a printing and advertising company, built to present the company's services and digital presence.",
@@ -190,6 +220,7 @@ function ProjectCard({
               alt={project.title}
               fill
               sizes="(max-width: 650px) 100vw, 320px"
+              unoptimized={project.image.endsWith(".svg")}
             />
           </motion.div>
         </motion.div>
@@ -213,7 +244,7 @@ function ProjectCard({
         {/* PROJECT NUMBER */}
 
         <motion.span className="project-number" variants={itemVariants}>
-          PROJECT {project.number}
+          PROJECT {project.number}{project.status ? ` · ${project.status}` : ""}
         </motion.span>
 
         {/* TECHNOLOGY STACK */}
@@ -236,6 +267,7 @@ function ProjectCard({
 
         {/* PROJECT LINK */}
 
+        <div className="project-links">
         <motion.a
           href={project.github}
           target="_blank"
@@ -243,9 +275,22 @@ function ProjectCard({
           className="project-link"
           variants={itemVariants}
         >
-          View Project
+          {project.release ? "Source Code" : "View Project"}
           <ArrowUpRight size={16} />
         </motion.a>
+        {project.release && (
+          <motion.a
+            href={project.release}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link"
+            variants={itemVariants}
+          >
+            Download Beta
+            <ArrowUpRight size={16} />
+          </motion.a>
+        )}
+        </div>
       </motion.div>
     </motion.article>
   );

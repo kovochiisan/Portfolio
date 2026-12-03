@@ -830,6 +830,14 @@ svg {
   margin: 0;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  max-width: 100%;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
