@@ -11,19 +11,19 @@ import {
   useTransform,
 } from "motion/react";
 
-type ReelCategory = "all" | "ai-ugc" | "realestate";
+type ReelCategory = "all" | "ai-ads" | "realestate";
 
 interface ReelItem {
   src: string;
   title: string;
-  category: "ai-ugc" | "realestate";
+  category: "ai-ads" | "realestate";
 }
 
 const reelItems: ReelItem[] = [
   {
     src: "/videos/Short1.mp4",
-    title: "Fitness AI UGC Ad",
-    category: "ai-ugc",
+    title: "Fitness AI Ad",
+    category: "ai-ads",
   },
   {
     src: "/videos/Short2.mp4",
@@ -33,7 +33,7 @@ const reelItems: ReelItem[] = [
   {
     src: "/videos/Short3.mp4",
     title: "Wellness Podcast UGC",
-    category: "ai-ugc",
+    category: "ai-ads",
   },
   {
     src: "/videos/Short4.mp4",
@@ -42,8 +42,8 @@ const reelItems: ReelItem[] = [
   },
   {
     src: "/videos/Short5.mp4",
-    title: "Skincare AI UGC Ad",
-    category: "ai-ugc",
+    title: "Skincare AI Ad",
+    category: "ai-ads",
   },
   {
     src: "/videos/Short6.mp4",
@@ -52,8 +52,8 @@ const reelItems: ReelItem[] = [
   },
   {
     src: "/videos/Short7.mp4",
-    title: "Hair Serum AI UGC Ad",
-    category: "ai-ugc",
+    title: "Limberwise — AI Product Ad",
+    category: "ai-ads",
   },
   {
     src: "/videos/Short8.mp4",
@@ -211,7 +211,7 @@ export default function ShortFormReel() {
             }}
           >
             High-retention real estate short-form edits, dynamic motion
-            graphics, and direct-response AI UGC ads crafted for clients and
+            graphics, and direct-response AI ads crafted for clients and
             brands.
           </motion.p>
         </motion.div>
@@ -237,16 +237,16 @@ export default function ShortFormReel() {
           </button>
 
           <button
-            className={filter === "ai-ugc" ? "active" : ""}
-            aria-pressed={filter === "ai-ugc"}
+            className={filter === "ai-ads" ? "active" : ""}
+            aria-pressed={filter === "ai-ads"}
             onClick={() => {
-              setFilter("ai-ugc");
+              setFilter("ai-ads");
               setVideoSelected(false);
               setCurrentPage(0);
               setTimerKey((prev) => prev + 1);
             }}
           >
-            AI UGC Ads
+            AI Ads
           </button>
 
           <button
