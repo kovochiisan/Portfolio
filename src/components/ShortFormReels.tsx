@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { MediaDialog } from "./MediaDialog";
 import {
   AnimatePresence,
   motion,
@@ -63,10 +64,7 @@ const reelItems: ReelItem[] = [
 
 export default function ShortFormReel() {
   const [filter, setFilter] = useState<ReelCategory>("all");
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(0);
-  const [timerKey, setTimerKey] = useState<number>(0);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -96,19 +94,8 @@ export default function ShortFormReel() {
 
   const handlePageChange = useCallback((newPage: number) => {
     setCurrentPage(newPage);
-    setTimerKey((prev) => prev + 1);
   }, []);
 
-  useEffect(() => {
-    if (totalPages <= 1 || isHovered) return;
-
-    const interval = setInterval(() => {
-      setCurrentPage((prevPage) => (prevPage + 1) % totalPages);
-      setTimerKey((prev) => prev + 1);
-    }, 5500);
-
-    return () => clearInterval(interval);
-  }, [totalPages, timerKey, isHovered]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -140,18 +127,6 @@ export default function ShortFormReel() {
   );
   const titleY = useTransform(scrollYProgress, [0.68, 0.96], [0, -20]);
 
-  const handleVideoClick = (event: React.MouseEvent<HTMLVideoElement>) => {
-    const video = event.currentTarget;
-    const allVideos = document.querySelectorAll<HTMLVideoElement>(
-      "#shortform-reel video",
-    );
-
-    allVideos.forEach((otherVideo) => {
-      if (otherVideo !== video) {
-        otherVideo.pause();
-      }
-    });
-  };
 
   return (
     <section
@@ -206,42 +181,39 @@ export default function ShortFormReel() {
         >
           <button
             className={filter === "all" ? "active" : ""}
+            aria-pressed={filter === "all"}
             onClick={() => {
               setFilter("all");
               setCurrentPage(0);
-              setTimerKey((prev) => prev + 1);
-            }}
+                      }}
           >
             All Edits
           </button>
 
           <button
             className={filter === "ai-ugc" ? "active" : ""}
+            aria-pressed={filter === "ai-ugc"}
             onClick={() => {
               setFilter("ai-ugc");
               setCurrentPage(0);
-              setTimerKey((prev) => prev + 1);
-            }}
+                      }}
           >
             AI UGC Ads
           </button>
 
           <button
             className={filter === "realestate" ? "active" : ""}
+            aria-pressed={filter === "realestate"}
             onClick={() => {
               setFilter("realestate");
               setCurrentPage(0);
-              setTimerKey((prev) => prev + 1);
-            }}
+                      }}
           >
             Real Estate Shorts
           </button>
         </motion.div>
 
-        <div
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
+        <div>
           <AnimatePresence mode="wait">
             <motion.div
               key={`${filter}-${currentPage}`}
@@ -276,9 +248,6 @@ export default function ShortFormReel() {
                   key={`${item.src}-${index}`}
                   item={item}
                   index={index}
-                  hoveredIndex={hoveredIndex}
-                  setHoveredIndex={setHoveredIndex}
-                  onVideoClick={handleVideoClick}
                   isMobile={isMobile}
                 />
               ))}
@@ -302,43 +271,29 @@ export default function ShortFormReel() {
                 return (
                   <button
                     key={pageIndex}
+                    aria-label={`Page ${pageIndex + 1} of ${totalPages}`}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => handlePageChange(pageIndex)}
                     style={{
                       background: "transparent",
                       border: "none",
                       padding: "8px 4px",
                       cursor: "pointer",
-                      outline: "none",
+                      
                     }}
                   >
                     <div
                       style={{
                         width: isActive ? "36px" : "16px",
                         height: "3px",
-                        backgroundColor: isActive
-                          ? "#ffffff"
-                          : "rgba(255, 255, 255, 0.3)",
+                        backgroundColor: isActive ? "var(--foreground)" : "var(--border)",
                         borderRadius: "2px",
                         transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                         position: "relative",
                         overflow: "hidden",
                       }}
                     >
-                      {isActive && (
-                        <motion.div
-                          key={timerKey}
-                          initial={{ width: "0%" }}
-                          animate={{ width: isHovered ? "0%" : "100%" }}
-                          transition={{ duration: 5.5, ease: "linear" }}
-                          style={{
-                            position: "absolute",
-                            top: 0,
-                            left: 0,
-                            height: "100%",
-                            backgroundColor: "rgba(255, 255, 255, 0.9)",
-                          }}
-                        />
-                      )}
+
                     </div>
                   </button>
                 );
@@ -354,16 +309,10 @@ export default function ShortFormReel() {
 function ReelCard({
   item,
   index,
-  hoveredIndex,
-  setHoveredIndex,
-  onVideoClick,
   isMobile,
 }: {
   item: ReelItem;
   index: number;
-  hoveredIndex: number | null;
-  setHoveredIndex: (index: number | null) => void;
-  onVideoClick: (event: React.MouseEvent<HTMLVideoElement>) => void;
   isMobile: boolean;
 }) {
   const itemRef = useRef<HTMLDivElement>(null);
@@ -401,6 +350,7 @@ function ReelCard({
   });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile || window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
     const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
@@ -434,11 +384,9 @@ function ReelCard({
         aspectRatio: "9 / 16",
       }}
       onMouseEnter={() => {
-        setHoveredIndex(index);
         hoverY.set(-3);
       }}
       onMouseLeave={() => {
-        setHoveredIndex(null);
         mouseX.set(0);
         mouseY.set(0);
         hoverY.set(0);
@@ -459,24 +407,7 @@ function ReelCard({
             y: smoothMouseY,
           }}
         >
-          <video
-            src={item.src}
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls={hoveredIndex === index}
-            preload="metadata"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center",
-              display: "block",
-              cursor: "pointer",
-            }}
-            onClick={onVideoClick}
-          />
+          <MediaDialog src={item.src} title={item.title}/>
         </motion.div>
       </motion.div>
 
