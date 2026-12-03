@@ -25,7 +25,7 @@ const interests = [
   {
     icon: Palette,
     title: "Creative Production",
-    text: "Creating and refining visual content using Lightroom, Photoshop, Luminar, Premiere Pro, and After Effects.",
+    text: "Creating and refining visual content with Premiere Pro, Google Flow, ElevenLabs, Lightroom, Photoshop, and After Effects.",
     xOffset: 50,
   },
 ];
@@ -33,7 +33,7 @@ const interests = [
 const headingLines = ["Where technology meets", "visual creativity."];
 
 const paragraphs = [
-  "I’m an Information Technology graduate and Magna Cum Laude with experience in web development, technical support, photo/video production, and editing.",
+  "I’m a video editor and Magna Cum Laude Information Technology graduate with experience in real estate long-form and short-form editing, AI video production, photography, and web development.",
   "I’m also the co-founder of Spectrum Films, a creative group where I’ve spent several years producing photo and video content for weddings, debuts, birthdays, music videos, promotional projects, and other events.",
   "I enjoy bringing technology and creativity together — from building modern web applications with Next.js to capturing and producing visual stories through photography and videography.",
 ];

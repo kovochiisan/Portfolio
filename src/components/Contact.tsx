@@ -90,8 +90,7 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            Whether you need a creative collaborator, a junior IT professional,
-            or help bringing a project to life, feel free to reach out.
+            Whether you need a video editor, creative collaborator, or help developing a digital project, feel free to reach out.
           </motion.p>
 
           <motion.div
@@ -114,7 +113,8 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            <motion.span
+            <motion.a
+              href="mailto:sethkovog@gmail.com"
               className="button button-primary"
               whileHover={{
                 y: -2,
@@ -124,9 +124,10 @@ export default function Contact() {
               }}
             >
               sethkovog@gmail.com
-            </motion.span>
+            </motion.a>
 
-            <motion.span
+            <motion.a
+              href="tel:+639702563417"
               className="button button-secondary"
               whileHover={{
                 y: -2,
@@ -136,9 +137,10 @@ export default function Contact() {
               }}
             >
               +63 970 256 3417
-            </motion.span>
+            </motion.a>
 
-            <motion.span
+            <motion.a
+              href="https://github.com/kovochiisan" target="_blank" rel="noopener noreferrer"
               className="button button-secondary"
               whileHover={{
                 y: -2,
@@ -148,7 +150,7 @@ export default function Contact() {
               }}
             >
               GitHub ↗
-            </motion.span>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>

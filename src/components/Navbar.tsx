@@ -17,14 +17,34 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [lightMode, setLightMode] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme === "light") {
-      document.documentElement.classList.add("light");
-      setLightMode(true);
-    }
+    const root = document.documentElement;
+    setLightMode(root.classList.contains("light"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let active = "#home";
+      for (const link of links) {
+        const section = document.querySelector(link.href);
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.32) active = link.href;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) active = "#contact";
+      setActiveSection(active);
+    };
+    const queueUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate);
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queueUpdate);
+      window.removeEventListener("resize", queueUpdate);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
   }, []);
 
   function toggleTheme() {
@@ -32,7 +52,7 @@ export default function Navbar() {
 
     document.documentElement.classList.toggle("light", nextMode);
 
-    localStorage.setItem("theme", nextMode ? "light" : "dark");
+    try { localStorage.setItem("theme", nextMode ? "light" : "dark"); } catch {}
 
     setLightMode(nextMode);
   }
@@ -44,9 +64,9 @@ export default function Navbar() {
           SK<span>.</span>
         </a>
 
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
-            <a key={link.name} href={link.href}>
+            <a key={link.name} href={link.href} aria-current={activeSection === link.href ? "location" : undefined}>
               {link.name}
             </a>
           ))}
@@ -70,6 +90,8 @@ export default function Navbar() {
             className="mobile-menu-button"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls={open ? "mobile-navigation" : undefined}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -77,9 +99,9 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="mobile-nav">
+        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
           {links.map((link) => (
-            <a key={link.name} href={link.href} onClick={() => setOpen(false)}>
+            <a key={link.name} href={link.href} onClick={() => setOpen(false)} aria-current={activeSection === link.href ? "location" : undefined}>
               {link.name}
             </a>
           ))}

@@ -83,6 +83,7 @@ export default function Hero() {
   const cardMouseY = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -160,7 +161,7 @@ export default function Hero() {
               delay: 0.15,
             }}
           >
-            IT GRADUATE • PHOTO & VIDEO CREATOR
+            VIDEO EDITOR • AI VIDEO CREATOR • IT GRADUATE
           </motion.p>
 
           <h1>
@@ -169,9 +170,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description">
-            IT graduate and Magna Cum Laude with hands-on experience in web
-            development, technical support, photo and video production, and
-            creative design.
+            Video editor specializing in long-form and short-form real estate content, high-retention edits, and AI-powered ads designed to sell. Magna Cum Laude IT graduate.
           </p>
 
           <div className="hero-buttons">

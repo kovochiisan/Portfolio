@@ -39,6 +39,8 @@ export default function Experience() {
 
   const headingOpacity = useTransform(headingScroll, [0, 0.8], [0, 1]);
 
+  const realEstateTags = ["Premiere Pro", "Long-form Editing", "Short-form Editing", "Real Estate", "4K Video", "Sound Design"];
+
   // Spectrum Films
   const spectrumTags = [
     "Photography",
@@ -106,6 +108,122 @@ export default function Experience() {
               zIndex: 1,
             }}
           />
+
+          {/* =========================
+              FINROW REALTY ESTATES
+          ========================== */}
+          <div
+            style={{
+              position: "relative",
+              marginBottom: "3.5rem",
+              paddingLeft: isMobile ? "16px" : "24px",
+            }}
+          >
+            {/* Timeline Node */}
+            <motion.div
+              className="timeline-node"
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: false, margin: "-50px" }}
+              transition={{ duration: 0.3 }}
+              style={{
+                position: "absolute",
+                left: isMobile ? "-20px" : "-28px",
+                top: "28px",
+                width: "16px",
+                height: "16px",
+                borderRadius: "50%",
+                background: "var(--foreground)",
+                border: "3px solid var(--background)",
+                boxShadow: "0 0 10px var(--foreground)",
+                zIndex: 2,
+              }}
+            />
+
+            <motion.div
+              className="experience-card"
+              initial={{ opacity: 0, x: isMobile ? 30 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, margin: "-50px" }}
+              transition={{
+                duration: 0.6,
+                ease: [0.215, 0.61, 0.355, 1],
+              }}
+              style={{ width: "100%" }}
+            >
+              <div className="experience-icon">
+                <Briefcase size={24} />
+              </div>
+
+              <div className="experience-content">
+                <div className="experience-header">
+                  <div>
+                    <h3>Finrow Realty Estates</h3>
+
+                    <p className="role">Freelance Real Estate Video Editor</p>
+                  </div>
+
+                  <div className="experience-meta">
+                    <span>
+                      <Calendar size={15} />
+                      Aug 2026 – Present
+                    </span>
+
+                    <span>
+                      <MapPin size={15} />
+                      Orange County, California · Remote
+                    </span>
+                  </div>
+                </div>
+
+                <ul>
+                  <li>Edit long-form YouTube videos, property tours, neighborhood guides, and market updates.</li>
+                  <li>Repurpose recordings into high-retention short-form videos for social media.</li>
+                  <li>Integrate B-roll, captions, typography, music, and sound design while maintaining consistent branding.</li>
+                  <li>Manage 4K exports, revisions, and delivery deadlines.</li>
+                </ul>
+
+                <motion.div
+                  className="tag-list"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false, margin: "-50px" }}
+                  variants={{
+                    hidden: {},
+                    visible: {
+                      transition: {
+                        staggerChildren: 0.08,
+                      },
+                    },
+                  }}
+                >
+                  {realEstateTags.map((tag) => (
+                    <motion.span
+                      key={tag}
+                      variants={{
+                        hidden: {
+                          opacity: 0,
+                          y: 12,
+                          scale: 0.9,
+                        },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                        },
+                      }}
+                      transition={{
+                        duration: 0.3,
+                        ease: "easeOut",
+                      }}
+                    >
+                      {tag}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
 
           {/* =========================
               SPECTRUM FILMS

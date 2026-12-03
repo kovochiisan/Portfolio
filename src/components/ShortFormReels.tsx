@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { usePreviewVisibility } from "./usePreviewVisibility";
 import {
   AnimatePresence,
   motion,
@@ -70,6 +71,22 @@ export default function ShortFormReel() {
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const [isFocused, setIsFocused] = useState(false);
+  const [videoSelected, setVideoSelected] = useState(false);
+  const [pageVisible, setPageVisible] = useState(false);
+  const pausePagination = isHovered || isFocused || videoSelected || !pageVisible;
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    let inView = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPageVisible(inView && !document.hidden && !reduced.matches);
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    observer.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); reduced.removeEventListener("change", sync); };
+  }, []);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -95,12 +112,13 @@ export default function ShortFormReel() {
   );
 
   const handlePageChange = useCallback((newPage: number) => {
+    setVideoSelected(false);
     setCurrentPage(newPage);
     setTimerKey((prev) => prev + 1);
   }, []);
 
   useEffect(() => {
-    if (totalPages <= 1 || isHovered) return;
+    if (totalPages <= 1 || pausePagination) return;
 
     const interval = setInterval(() => {
       setCurrentPage((prevPage) => (prevPage + 1) % totalPages);
@@ -108,7 +126,7 @@ export default function ShortFormReel() {
     }, 5500);
 
     return () => clearInterval(interval);
-  }, [totalPages, timerKey, isHovered]);
+  }, [totalPages, timerKey, pausePagination]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -142,6 +160,7 @@ export default function ShortFormReel() {
 
   const handleVideoClick = (event: React.MouseEvent<HTMLVideoElement>) => {
     const video = event.currentTarget;
+    setVideoSelected(true);
     const allVideos = document.querySelectorAll<HTMLVideoElement>(
       "#shortform-reel video",
     );
@@ -206,8 +225,10 @@ export default function ShortFormReel() {
         >
           <button
             className={filter === "all" ? "active" : ""}
+            aria-pressed={filter === "all"}
             onClick={() => {
               setFilter("all");
+              setVideoSelected(false);
               setCurrentPage(0);
               setTimerKey((prev) => prev + 1);
             }}
@@ -217,8 +238,10 @@ export default function ShortFormReel() {
 
           <button
             className={filter === "ai-ugc" ? "active" : ""}
+            aria-pressed={filter === "ai-ugc"}
             onClick={() => {
               setFilter("ai-ugc");
+              setVideoSelected(false);
               setCurrentPage(0);
               setTimerKey((prev) => prev + 1);
             }}
@@ -228,8 +251,10 @@ export default function ShortFormReel() {
 
           <button
             className={filter === "realestate" ? "active" : ""}
+            aria-pressed={filter === "realestate"}
             onClick={() => {
               setFilter("realestate");
+              setVideoSelected(false);
               setCurrentPage(0);
               setTimerKey((prev) => prev + 1);
             }}
@@ -241,6 +266,8 @@ export default function ShortFormReel() {
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
+          onFocusCapture={() => setIsFocused(true)}
+          onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsFocused(false); }}
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -302,22 +329,22 @@ export default function ShortFormReel() {
                 return (
                   <button
                     key={pageIndex}
+                    aria-label={`Page ${pageIndex + 1} of ${totalPages}`}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => handlePageChange(pageIndex)}
                     style={{
                       background: "transparent",
                       border: "none",
                       padding: "8px 4px",
                       cursor: "pointer",
-                      outline: "none",
+
                     }}
                   >
                     <div
                       style={{
                         width: isActive ? "36px" : "16px",
                         height: "3px",
-                        backgroundColor: isActive
-                          ? "#ffffff"
-                          : "rgba(255, 255, 255, 0.3)",
+                        backgroundColor: isActive ? "var(--foreground)" : "var(--muted)",
                         borderRadius: "2px",
                         transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                         position: "relative",
@@ -328,14 +355,14 @@ export default function ShortFormReel() {
                         <motion.div
                           key={timerKey}
                           initial={{ width: "0%" }}
-                          animate={{ width: isHovered ? "0%" : "100%" }}
+                          animate={{ width: pausePagination ? "0%" : "100%" }}
                           transition={{ duration: 5.5, ease: "linear" }}
                           style={{
                             position: "absolute",
                             top: 0,
                             left: 0,
                             height: "100%",
-                            backgroundColor: "rgba(255, 255, 255, 0.9)",
+                            backgroundColor: "var(--foreground)",
                           }}
                         />
                       )}
@@ -367,6 +394,9 @@ function ReelCard({
   isMobile: boolean;
 }) {
   const itemRef = useRef<HTMLDivElement>(null);
+  const videoRef = usePreviewVisibility();
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: itemRef,
@@ -401,6 +431,7 @@ function ReelCard({
   });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
     const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
@@ -460,13 +491,18 @@ function ReelCard({
           }}
         >
           <video
+            ref={videoRef}
             src={item.src}
-            autoPlay
+            aria-label={item.title}
+            tabIndex={0}
+            onFocus={() => setKeyboardFocused(true)}
+            onBlur={() => setKeyboardFocused(false)}
+            onError={() => setVideoFailed(true)}
             loop
             muted
             playsInline
-            controls={hoveredIndex === index}
-            preload="metadata"
+            controls={isMobile || keyboardFocused || hoveredIndex === index}
+            preload="none"
             style={{
               width: "100%",
               height: "100%",
@@ -480,6 +516,7 @@ function ReelCard({
         </motion.div>
       </motion.div>
 
+      {videoFailed && <span className="media-error" role="status">Video unavailable</span>}
       <div className="gallery-overlay">
         <span>{item.title}</span>
       </div>
