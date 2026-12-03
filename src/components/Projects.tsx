@@ -20,6 +20,7 @@ type Project = {
   technologies: string[];
   github: string;
   release?: string;
+  demo?: string;
   status?: string;
 };
 
@@ -66,8 +67,10 @@ const projects: Project[] = [
     description:
       "A responsive company website frontend prototype developed during an IT internship for a printing and advertising company, built to present the company's services and digital presence.",
     image: "/images/Kjo.jpg",
-    technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
-    github: "https://github.com/kovochiisan",
+    technologies: ["React", "Vite", "Tailwind CSS", "JavaScript", "Framer Motion"],
+    github: "https://github.com/kovochiisan/kjo-website",
+    demo: "https://kjo-website.vercel.app/",
+    status: "Frontend prototype",
   },
 ];
 
@@ -275,9 +278,15 @@ function ProjectCard({
           className="project-link"
           variants={itemVariants}
         >
-          {project.release ? "Source Code" : "View Project"}
+          {project.release || project.demo ? "Source Code" : "View Project"}
           <ArrowUpRight size={16} />
         </motion.a>
+        {project.demo && (
+          <motion.a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link" variants={itemVariants}>
+            Live Demo
+            <ArrowUpRight size={16} />
+          </motion.a>
+        )}
         {project.release && (
           <motion.a
             href={project.release}
