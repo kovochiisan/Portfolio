@@ -1,14 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useState } from "react";
 
 export default function Contact() {
-  const [copyStatus, setCopyStatus] = useState("");
-  async function copyEmail() {
-    try { await navigator.clipboard.writeText('sethkovog@gmail.com'); setCopyStatus('Email copied.'); }
-    catch { setCopyStatus('Copy unavailable. Select the email address instead.'); }
-  }
   return (
     <section id="contact" className="section contact">
       <div className="container contact-container">
@@ -96,7 +90,8 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            Looking for a video editor, AI creative producer, or developer? Tell me about your project and the results you want to achieve.
+            Whether you need a creative collaborator, a junior IT professional,
+            or help bringing a project to life, feel free to reach out.
           </motion.p>
 
           <motion.div
@@ -119,14 +114,42 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            <motion.a href="mailto:sethkovog@gmail.com"  className="button button-primary" whileHover={{ y: -2 }} transition={{duration: 0.2}}>Send an email</motion.a>
+            <motion.span
+              className="button button-primary"
+              whileHover={{
+                y: -2,
+              }}
+              transition={{
+                duration: 0.2,
+              }}
+            >
+              sethkovog@gmail.com
+            </motion.span>
 
-            <motion.a href="https://wa.me/639702563417" target="_blank" rel="noopener noreferrer" className="button button-secondary" whileHover={{ y: -2 }} transition={{duration: 0.2}}>WhatsApp</motion.a>
+            <motion.span
+              className="button button-secondary"
+              whileHover={{
+                y: -2,
+              }}
+              transition={{
+                duration: 0.2,
+              }}
+            >
+              +63 970 256 3417
+            </motion.span>
 
-            <motion.a href="https://github.com/kovochiisan" target="_blank" rel="noopener noreferrer" className="button button-secondary" whileHover={{ y: -2 }} transition={{duration: 0.2}}>GitHub ↗</motion.a>
-            <button type="button" className="button button-secondary" onClick={copyEmail}>Copy email</button>
+            <motion.span
+              className="button button-secondary"
+              whileHover={{
+                y: -2,
+              }}
+              transition={{
+                duration: 0.2,
+              }}
+            >
+              GitHub ↗
+            </motion.span>
           </motion.div>
-          <p className="v2-muted">sethkovog@gmail.com <span role="status">{copyStatus}</span></p>
         </motion.div>
       </div>
     </section>

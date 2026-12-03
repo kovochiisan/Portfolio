@@ -24,8 +24,8 @@ const interests = [
   },
   {
     icon: Palette,
-    title: "AI & Creative Production",
-    text: "Creating AI-assisted ads, compelling hooks, sound design, and polished video edits with Google Flow, ElevenLabs, and Premiere Pro.",
+    title: "Creative Production",
+    text: "Creating and refining visual content using Lightroom, Photoshop, Luminar, Premiere Pro, and After Effects.",
     xOffset: 50,
   },
 ];
@@ -33,9 +33,9 @@ const interests = [
 const headingLines = ["Where technology meets", "visual creativity."];
 
 const paragraphs = [
-  "I’m a video editor and AI video creator specializing in real estate long-form content, high-retention shorts, and direct-response creative production. I graduated Magna Cum Laude in Information Technology.",
+  "I’m an Information Technology graduate and Magna Cum Laude with experience in web development, technical support, photo/video production, and editing.",
   "I’m also the co-founder of Spectrum Films, a creative group where I’ve spent several years producing photo and video content for weddings, debuts, birthdays, music videos, promotional projects, and other events.",
-  "I combine technology and creative production, including building KOVOSFX, a published Premiere Pro sound effects extension that solves an everyday editing problem.",
+  "I enjoy bringing technology and creativity together — from building modern web applications with Next.js to capturing and producing visual stories through photography and videography.",
 ];
 
 export default function About() {
