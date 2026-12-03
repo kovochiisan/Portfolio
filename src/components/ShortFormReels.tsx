@@ -52,7 +52,7 @@ const reelItems: ReelItem[] = [
   },
   {
     src: "/videos/Short7.mp4",
-    title: "Limberwise — AI Product Ad",
+    title: "Limberwise Adjustable Knee Sleeve — AI Ad",
     category: "ai-ads",
   },
   {

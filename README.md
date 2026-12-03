@@ -33,7 +33,7 @@ A high-performance, fully responsive personal portfolio website featuring smooth
 - **Hero:** Interactive mouse-tracking parallax layout with dynamic profile framing and quick navigation.
 - **Technical Projects:** Showcases KOVOSFX, the Smart Solar Monitoring System, and the KJO website frontend prototype.
 - **Creative Gallery:** Curated photography and cinematic video production work with auto-advancing pagination and modal filters.
-- **Short-Form & AI Ads Showreel:** Dedicated vertical video showcase featuring **AI Ads** (Fitness, Skincare, Limberwise, Podcast Wellness) and **Real Estate Shorts** (Dove Canyon & Beverly Hills walkthroughs).
+- **Short-Form & AI Ads Showreel:** Dedicated vertical video showcase featuring **AI Ads** (Fitness, Skincare, Limberwise Adjustable Knee Sleeve, Podcast Wellness) and **Real Estate Shorts** (Dove Canyon & Beverly Hills walkthroughs).
 - **Experience & Resume:** Academic background (Magna Cum Laude, CTU Tuburan) and professional internship milestones.
 
 ---
