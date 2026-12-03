@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import type { MouseEvent } from "react";
 import {
   motion,
@@ -11,13 +11,14 @@ import {
 } from "motion/react";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 
+// The server snapshot is false; the browser snapshot is true after hydration.
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
 
   // Track scroll progress throughout the Hero section
   const { scrollYProgress } = useScroll({
@@ -80,7 +81,6 @@ export default function Hero() {
 
   const cardMouseX = useTransform(smoothMouseX, [-1, 1], [-20, 20]);
 
-  const cardMouseY = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;

@@ -400,7 +400,7 @@ export default function Projects() {
             TECHNICAL PROJECTS
           </motion.p>
 
-          <h2>Projects I've built.</h2>
+          <h2>Projects I&apos;ve built.</h2>
         </motion.div>
 
         {/* PROJECT LIST */}

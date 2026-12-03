@@ -76,7 +76,7 @@ export default function Experience() {
           <p className="eyebrow">EXPERIENCE</p>
 
           <motion.h2 style={{ x: headingX, opacity: headingOpacity }}>
-            Where I've worked and learned.
+            Where I&apos;ve worked and learned.
           </motion.h2>
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
 
 const links = [
@@ -14,14 +14,21 @@ const links = [
   { name: "Contact", href: "#contact" },
 ];
 
+// The document class is the source of truth for the saved theme.
+function subscribeToTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const getThemeSnapshot = () => document.documentElement.classList.contains("light");
+const getServerThemeSnapshot = () => false;
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [lightMode, setLightMode] = useState(false);
+  const lightMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [activeSection, setActiveSection] = useState("#home");
 
   useEffect(() => {
-    const root = document.documentElement;
-    setLightMode(root.classList.contains("light"));
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -34,7 +41,7 @@ export default function Navbar() {
       setActiveSection(active);
     };
     const queueUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
+    queueUpdate();
     window.addEventListener("scroll", queueUpdate, { passive: true });
     window.addEventListener("resize", queueUpdate);
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
@@ -48,13 +55,12 @@ export default function Navbar() {
   }, []);
 
   function toggleTheme() {
-    const nextMode = !lightMode;
+    const nextMode = !getThemeSnapshot();
 
     document.documentElement.classList.toggle("light", nextMode);
 
     try { localStorage.setItem("theme", nextMode ? "light" : "dark"); } catch {}
 
-    setLightMode(nextMode);
   }
 
   return (

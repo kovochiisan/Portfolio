@@ -43,7 +43,7 @@ export default function Contact() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            LET'S WORK TOGETHER
+            LET&apos;S WORK TOGETHER
           </motion.p>
 
           <motion.h2
