@@ -161,7 +161,7 @@ export default function Hero() {
               delay: 0.15,
             }}
           >
-            VIDEO EDITOR • AI VIDEO CREATOR • IT GRADUATE
+            REAL ESTATE VIDEO EDITOR • AI AD CREATOR • IT GRADUATE
           </motion.p>
 
           <h1>
