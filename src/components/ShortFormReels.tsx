@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { usePreviewVisibility } from "./usePreviewVisibility";
-import shortformCatalog from "../data/shortform-catalog.json";
 import {
   AnimatePresence,
   motion,
@@ -18,10 +17,50 @@ interface ReelItem {
   src: string;
   title: string;
   category: "ai-ugc" | "realestate";
-  poster?: string;
 }
 
-const reelItems = shortformCatalog as ReelItem[];
+const reelItems: ReelItem[] = [
+  {
+    src: "/videos/Short1.mp4",
+    title: "Fitness AI UGC Ad",
+    category: "ai-ugc",
+  },
+  {
+    src: "/videos/Short2.mp4",
+    title: "Dove Canyon Lifestyle Real Estate",
+    category: "realestate",
+  },
+  {
+    src: "/videos/Short3.mp4",
+    title: "Wellness Podcast UGC",
+    category: "ai-ugc",
+  },
+  {
+    src: "/videos/Short4.mp4",
+    title: "Beverly Hills Property Walkthrough",
+    category: "realestate",
+  },
+  {
+    src: "/videos/Short5.mp4",
+    title: "Skincare AI UGC Ad",
+    category: "ai-ugc",
+  },
+  {
+    src: "/videos/Short6.mp4",
+    title: "Dove Canyon Real Estate Drive-Through",
+    category: "realestate",
+  },
+  {
+    src: "/videos/Short7.mp4",
+    title: "Hair Serum AI UGC Ad",
+    category: "ai-ugc",
+  },
+  {
+    src: "/videos/Short8.mp4",
+    title: "Neighborhood & Lifestyle Spotlight",
+    category: "realestate",
+  },
+];
 
 export default function ShortFormReel() {
   const [filter, setFilter] = useState<ReelCategory>("all");
@@ -454,7 +493,6 @@ function ReelCard({
           <video
             ref={videoRef}
             src={item.src}
-            poster={item.poster}
             aria-label={item.title}
             tabIndex={0}
             onFocus={() => setKeyboardFocused(true)}

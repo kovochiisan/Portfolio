@@ -39,7 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Local source exports and processing state (never deploy original inbox videos)
-/.shortform-inbox/
-/.shortform-state/
