@@ -87,7 +87,9 @@ An IoT capstone project for monitoring and controlling off-grid solar power syst
 
 ### KJO Prints and Advertising Solutions Website Frontend Prototype
 
-A website frontend prototype for a printing and advertising business.
+A responsive website frontend prototype for a printing and advertising business, built with React, Vite, Tailwind CSS, JavaScript, and Framer Motion.
+
+[Source code](https://github.com/kovochiisan/kjo-website) · [Live demo](https://kjo-website.vercel.app/)
 
 ## Getting Started
 
