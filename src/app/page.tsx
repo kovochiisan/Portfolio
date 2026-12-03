@@ -9,27 +9,25 @@ import ShortFormReel from "../components/ShortFormReels";
 import Resume from "../components/Resume";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
-import FeaturedWork from "../components/FeaturedWork";
-import { MotionProvider } from "../components/MotionProvider";
 
 export default function Home() {
   return (
-    <MotionProvider>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+    <>
       <Navbar />
-      <main id="main-content">
+
+      <main>
         <Hero />
-        <FeaturedWork />
-        <ShortFormReel />
+        <About />
         <Experience />
+        <Skills />
         <Projects />
         <Gallery />
-        <About />
-        <Skills />
+        <ShortFormReel />
         <Resume />
         <Contact />
       </main>
+
       <Footer />
-    </MotionProvider>
+    </>
   );
 }

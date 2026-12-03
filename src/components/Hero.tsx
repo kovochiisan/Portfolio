@@ -83,7 +83,6 @@ export default function Hero() {
   const cardMouseY = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -161,7 +160,7 @@ export default function Hero() {
               delay: 0.15,
             }}
           >
-            VIDEO EDITOR • AI CREATOR • DEVELOPER
+            IT GRADUATE • PHOTO & VIDEO CREATOR
           </motion.p>
 
           <h1>
@@ -170,12 +169,14 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description">
-            I create high-retention real estate videos, AI-powered ads designed to sell, and digital tools that improve creative workflows. Magna Cum Laude IT graduate and creator of KOVOSFX.
+            IT graduate and Magna Cum Laude with hands-on experience in web
+            development, technical support, photo and video production, and
+            creative design.
           </p>
 
           <div className="hero-buttons">
             <motion.a
-              href="#featured"
+              href="#shortform-reel"
               className="button button-primary"
               whileHover={{
                 y: -4,
@@ -185,7 +186,7 @@ export default function Hero() {
                 scale: 0.97,
               }}
             >
-              Explore My Work
+              View My Work
               <ArrowUpRight size={18} />
             </motion.a>
 

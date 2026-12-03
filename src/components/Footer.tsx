@@ -9,7 +9,7 @@ export default function Footer() {
             SK<span>.</span>
           </div>
 
-          <p>Video Editor • AI Creator • Developer</p>
+          <p>IT Graduate • Photo & Video Creator</p>
         </div>
 
         <div className="footer-links">

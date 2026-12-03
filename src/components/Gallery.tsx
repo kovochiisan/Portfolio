@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { MediaDialog } from "./MediaDialog";
 import {
   AnimatePresence,
   motion,
@@ -116,7 +115,10 @@ const mediaItems = [
 
 export default function Gallery() {
   const [filter, setFilter] = useState<"photo" | "video">("photo");
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(0);
+  const [timerKey, setTimerKey] = useState<number>(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -147,8 +149,19 @@ export default function Gallery() {
 
   const handlePageChange = useCallback((newPage: number) => {
     setCurrentPage(newPage);
+    setTimerKey((prev) => prev + 1);
   }, []);
 
+  useEffect(() => {
+    if (totalPages <= 1 || isHovered) return;
+
+    const interval = setInterval(() => {
+      setCurrentPage((prevPage) => (prevPage + 1) % totalPages);
+      setTimerKey((prev) => prev + 1);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [totalPages, timerKey, isHovered]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -191,7 +204,45 @@ export default function Gallery() {
 
   const titleY = useTransform(scrollYProgress, [0.68, 0.96], [0, -20]);
 
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        const allVideos =
+          document.querySelectorAll<HTMLVideoElement>("#gallery video");
 
+        allVideos.forEach((video) => {
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+    document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+
+      document.removeEventListener(
+        "webkitfullscreenchange",
+        handleFullscreenChange,
+      );
+    };
+  }, []);
+
+  const handleVideoClick = (event: React.MouseEvent<HTMLVideoElement>) => {
+    const video = event.currentTarget;
+
+    const allVideos =
+      document.querySelectorAll<HTMLVideoElement>("#gallery video");
+
+    allVideos.forEach((otherVideo) => {
+      if (otherVideo !== video) {
+        otherVideo.pause();
+      }
+    });
+  };
 
   const desktopPageTwoLayout =
     !isMobile && currentPage === 1 && filter === "photo"
@@ -253,28 +304,31 @@ export default function Gallery() {
         >
           <button
             className={filter === "photo" ? "active" : ""}
-            aria-pressed={filter === "photo"}
             onClick={() => {
               setFilter("photo");
               setCurrentPage(0);
-                      }}
+              setTimerKey((prev) => prev + 1);
+            }}
           >
             Photos
           </button>
 
           <button
             className={filter === "video" ? "active" : ""}
-            aria-pressed={filter === "video"}
             onClick={() => {
               setFilter("video");
               setCurrentPage(0);
-                      }}
+              setTimerKey((prev) => prev + 1);
+            }}
           >
             Videos
           </button>
         </motion.div>
 
-        <div>
+        <div
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={`${filter}-${currentPage}`}
@@ -307,6 +361,9 @@ export default function Gallery() {
                   index={index}
                   filter={filter}
                   currentPage={currentPage}
+                  hoveredIndex={hoveredIndex}
+                  setHoveredIndex={setHoveredIndex}
+                  onVideoClick={handleVideoClick}
                   isMobile={isMobile}
                 />
               ))}
@@ -330,29 +387,50 @@ export default function Gallery() {
                 return (
                   <button
                     key={pageIndex}
-                    aria-label={`Page ${pageIndex + 1} of ${totalPages}`}
-                    aria-current={isActive ? "page" : undefined}
                     onClick={() => handlePageChange(pageIndex)}
                     style={{
                       background: "transparent",
                       border: "none",
                       padding: "8px 4px",
                       cursor: "pointer",
-                      
+                      outline: "none",
                     }}
                   >
                     <div
                       style={{
                         width: isActive ? "36px" : "16px",
                         height: "3px",
-                        backgroundColor: isActive ? "var(--foreground)" : "var(--border)",
+                        backgroundColor: isActive
+                          ? "#ffffff"
+                          : "rgba(255, 255, 255, 0.3)",
                         borderRadius: "2px",
                         transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                         position: "relative",
                         overflow: "hidden",
                       }}
                     >
-
+                      {isActive && (
+                        <motion.div
+                          key={timerKey}
+                          initial={{
+                            width: "0%",
+                          }}
+                          animate={{
+                            width: isHovered ? "0%" : "100%",
+                          }}
+                          transition={{
+                            duration: 5,
+                            ease: "linear",
+                          }}
+                          style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            height: "100%",
+                            backgroundColor: "rgba(255, 255, 255, 0.9)",
+                          }}
+                        />
+                      )}
                     </div>
                   </button>
                 );
@@ -370,12 +448,18 @@ function GalleryItem({
   index,
   filter,
   currentPage,
+  hoveredIndex,
+  setHoveredIndex,
+  onVideoClick,
   isMobile,
 }: {
   item: (typeof mediaItems)[number];
   index: number;
   filter: "photo" | "video";
   currentPage: number;
+  hoveredIndex: number | null;
+  setHoveredIndex: (index: number | null) => void;
+  onVideoClick: (event: React.MouseEvent<HTMLVideoElement>) => void;
   isMobile: boolean;
 }) {
   const itemRef = useRef<HTMLDivElement>(null);
@@ -414,7 +498,6 @@ function GalleryItem({
   });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile || window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
 
     const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
@@ -426,10 +509,12 @@ function GalleryItem({
   };
 
   const handleMouseEnter = () => {
+    setHoveredIndex(index);
     hoverY.set(-3);
   };
 
   const handleMouseLeave = () => {
+    setHoveredIndex(null);
     mouseX.set(0);
     mouseY.set(0);
     hoverY.set(0);
@@ -532,7 +617,39 @@ function GalleryItem({
             y: smoothMouseY,
           }}
         >
-          <MediaDialog src={item.src} title={item.title} video={item.type === "video"}/>
+          {item.type === "video" ? (
+            <video
+              src={item.src}
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls={hoveredIndex === index}
+              preload="metadata"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                display: "block",
+                cursor: "pointer",
+              }}
+              onClick={onVideoClick}
+            />
+          ) : (
+            <img
+              src={item.src}
+              alt={item.title}
+              loading="lazy"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                display: "block",
+              }}
+            />
+          )}
         </motion.div>
       </motion.div>
 
