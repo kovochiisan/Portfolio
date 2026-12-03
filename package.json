@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "predev": "npm run shorts:catalog",
+    "prebuild": "npm run shorts:catalog",
+    "shorts:catalog": "node scripts/shortform.mjs --catalog-only",
+    "add-shorts": "node scripts/shortform.mjs",
+    "test:shorts": "node --test tests/shortform.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
