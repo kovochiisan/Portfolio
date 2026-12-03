@@ -68,7 +68,7 @@ npm run dev
 
 ## Maintenance
 
-Original homepage structure, animated galleries, and autoplay previews are retained. Preview playback and automatic pagination suspend when offscreen or when the tab is hidden; pagination also suspends when users focus the gallery or select a video. Use the original pagination controls to select another page. Visitors who prefer reduced motion receive static content and can manually play videos.
+Original homepage structure, animated galleries, and autoplay previews are retained. Preview playback and automatic pagination suspend when offscreen or when the tab is hidden; pagination also suspends when users focus the gallery or select a video. Use the original pagination controls to select another page; leaving the section also clears the selected-video hold. Visitors who prefer reduced motion receive static content and can manually play videos.
 
 Optional media optimization (requires FFmpeg on PATH or FFMPEG_PATH): `node scripts/optimize-media.mjs --export`. This exports review copies to a sibling directory without touching the originals. Review quality and copy back only approved smaller files. No actual media files or resume PDF are modified in this update.
 

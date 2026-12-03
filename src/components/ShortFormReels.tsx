@@ -81,7 +81,7 @@ export default function ShortFormReel() {
     let inView = false;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setPageVisible(inView && !document.hidden && !reduced.matches);
-    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; if (!inView) setVideoSelected(false); sync(); });
     observer.observe(node);
     document.addEventListener("visibilitychange", sync);
     reduced.addEventListener("change", sync);
