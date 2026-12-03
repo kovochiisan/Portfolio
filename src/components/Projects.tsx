@@ -65,7 +65,7 @@ const projects: Project[] = [
     number: "03",
     title: "KJO Prints and Advertising Solutions Website Frontend Prototype",
     description:
-      "A responsive company website frontend prototype developed during an IT internship for a printing and advertising company, built to present the company's services and digital presence.",
+      "A modern printing and advertising website prototype started during my IT internship and continuously improved. Features a branded responsive interface, scroll-driven motion, searchable services, an interactive gallery, multi-service quotation requests, PDF export via browser printing, and responsive image delivery.",
     image: "/images/Kjo.jpg",
     technologies: ["React", "Vite", "Tailwind CSS", "JavaScript", "Framer Motion"],
     github: "https://github.com/kovochiisan/kjo-website",

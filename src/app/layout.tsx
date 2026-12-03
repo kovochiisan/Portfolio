@@ -3,8 +3,8 @@ import Script from "next/script";
 import "./globals.css";
 
 const site = "https://kovochiisan.vercel.app";
-const title = "Seth Kovo I. Gonzales | Video Editor & AI Video Creator";
-const description = "Real estate long-form and short-form video editing, AI-powered ads, photography, and software projects including KOVOSFX.";
+const title = "Seth Kovo I. Gonzales | Real Estate Video Editor & AI Ad Creator";
+const description = "Real estate long-form and short-form video editing, high-retention content, and direct-response AI ads designed to sell. Photography and technical projects by a Magna Cum Laude IT graduate.";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title,

@@ -33,7 +33,7 @@ const interests = [
 const headingLines = ["Where technology meets", "visual creativity."];
 
 const paragraphs = [
-  "I’m a video editor and Magna Cum Laude Information Technology graduate with experience in real estate long-form and short-form editing, AI video production, photography, and web development.",
+  "I’m a real estate video editor and AI ad creator specializing in high-retention long-form and short-form content and direct-response ads designed to sell. I’m also a Magna Cum Laude Information Technology graduate with a background in photography and web development.",
   "I’m also the co-founder of Spectrum Films, a creative group where I’ve spent several years producing photo and video content for weddings, debuts, birthdays, music videos, promotional projects, and other events.",
   "I enjoy bringing technology and creativity together — from building modern web applications with Next.js to capturing and producing visual stories through photography and videography.",
 ];

@@ -87,7 +87,7 @@ An IoT capstone project for monitoring and controlling off-grid solar power syst
 
 ### KJO Prints and Advertising Solutions Website Frontend Prototype
 
-A responsive website frontend prototype for a printing and advertising business, built with React, Vite, Tailwind CSS, JavaScript, and Framer Motion.
+A responsive printing and advertising website prototype started during an IT internship and subsequently improved with a KJO-branded interface, scroll-driven animations, searchable service catalog, interactive gallery, multi-service quotation requests, artwork reference lists, browser print-to-PDF export, FAQ, and responsive image delivery. Includes SEO metadata and automated quality checks. Built with React, Vite, Tailwind CSS, JavaScript, and Framer Motion. The deployed demo remains a frontend prototype: requests can be prepared and exported locally, not submitted to an operational backend. Phase 7 backend work remains separate from the live demo.
 
 [Source code](https://github.com/kovochiisan/kjo-website) · [Live demo](https://kjo-website.vercel.app/)
 
@@ -98,7 +98,7 @@ Install Node.js and npm compatible with the project's Next.js version, then run:
 ```bash
 git clone https://github.com/kovochiisan/Portfolio.git
 cd Portfolio
-npm install
+npm ci
 npm run dev
 ```
 
@@ -106,8 +106,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
+npm audit
 npm start
 ```
 
@@ -150,7 +151,7 @@ node scripts/optimize-media.mjs --export
 
 FFmpeg must be on PATH or configured through `FFMPEG_PATH`. The script writes to a sibling `Portfolio-optimized-videos` folder, skips existing outputs, and does not overwrite the originals. Its 1080 × 1080 bounding box reduces vertical video resolution as well as landscape video resolution. Review quality and file size before replacing any assets.
 
-Before publishing changes, check lint, TypeScript, production build, mobile layout, theme switching, contact links, video playback, and pagination. Actual loading performance depends on media size, network connection, and device; no benchmark scores are claimed here.
+The GitHub Actions quality workflow installs the locked dependencies with npm ci, checks ESLint, builds the Next.js production bundle, verifies TypeScript, and runs npm audit (failing for high or critical advisories). The scheduled weekly run checks for newly disclosed dependency vulnerabilities. If an audit reports issues, review npm audit, use npm audit fix without --force where compatible, then rerun lint, typecheck and build before committing the reviewed lockfile. Before publishing changes, also check mobile layout, theme switching, contact links, video playback, and pagination. Actual loading performance depends on media size, network connection, and device; no benchmark scores are claimed here.
 
 ---
 
