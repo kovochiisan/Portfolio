@@ -73,3 +73,36 @@ Original homepage structure, animated galleries, and autoplay previews are retai
 Optional media optimization (requires FFmpeg on PATH or FFMPEG_PATH): `node scripts/optimize-media.mjs --export`. This exports review copies to a sibling directory without touching the originals. Review quality and copy back only approved smaller files. No actual media files or resume PDF are modified in this update.
 
 Before merging: run `npm run lint`, `npx tsc --noEmit`, and `npm run build`; verify the preview, gallery playback and pagination, mobile controls, contact links, theme toggle and accessibility.
+
+## Add short-form videos automatically
+
+The original showreel still displays four videos per page, with the same animations, categories, autoplay and pagination. Its catalog is regenerated automatically before development and production builds.
+
+### Recommended workflow (FFmpeg)
+
+1. From the repository root run `npm run add-shorts` once to create the ignored local source folders. This command requires no FFmpeg if there are no input videos.
+2. Copy source videos into `.shortform-inbox/ai-ugc/` or `.shortform-inbox/real-estate/`. Use descriptive filenames, such as `Fitness_AI_UGC_Ad.mp4`. MP4, MOV, M4V, WEBM and MKV inputs are accepted.
+3. Set `FFMPEG_PATH` if FFmpeg is not on PATH, then run `npm run add-shorts`. It exports web-ready H.264/AAC MP4 and WebP poster frames into `public/videos/shortform/<category>/`, leaving original inputs untouched. Only new inputs are encoded; existing outputs are not overwritten. Originals and local import records are ignored by Git. Keep a separate backup of originals. Move already-imported inbox files elsewhere if the local state is removed or an output collision occurs.
+4. Run `npm run dev`, review playback and title accuracy, then commit the new public assets and catalog/override changes. Do not commit the inbox. Verify client permission before publishing samples.
+
+Already optimized MP4 files can be copied directly into `public/videos/shortform/ai-ugc/` or `public/videos/shortform/real-estate/`. Run `npm run shorts:catalog` (or start a new development/build process); no FFmpeg is needed. Optional same-stem .webp posters are detected automatically. Keep each published asset below GitHub's file limit.
+
+### Customize titles and order
+
+Edit `src/data/shortform-overrides.json`, using paths relative to public (no leading slash). The filename formatter does not inspect footage. For example:
+
+```json
+{
+  "videos/shortform/ai-ugc/Fitness_AI_UGC_Ad.mp4": {
+    "title": "Fitness AI UGC — Product Demo",
+    "order": -1
+  },
+  "videos/Short1.mp4": {
+    "title": "Fitness AI UGC Ad"
+  }
+}
+```
+
+Supported overrides: title, order (lower comes first), category (ai-ugc or realestate), and hidden (true hides the entry). Existing eight titles and ordering are preserved by default; new files follow them, sorted by category and filename. Run `npm run shorts:catalog` after editing overrides. No API or AI service is required. The generated catalog is safe to commit and should not be edited directly.
+
+Catalog tests: `npm run test:shorts`. The build step scans files already in the repository; it does not run FFmpeg or upload videos automatically. For future large libraries, consider external media hosting rather than accumulating hundreds of MP4 files in Git.
