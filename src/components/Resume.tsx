@@ -73,14 +73,12 @@ export default function Resume() {
             <h2>Want to know more about me?</h2>
 
             <p>
-              Download my resume for a complete overview of my experience,
-              skills, projects, and qualifications.
+              View my updated experience, skills, and qualifications in a print-ready resume.
             </p>
           </motion.div>
 
           <motion.a
-            href="/Seth-Kovo-Gonzales-Resume.pdf"
-            download
+            href="/resume"
             className="button button-primary resume-button"
             initial={{
               opacity: 0,
@@ -104,7 +102,7 @@ export default function Resume() {
               scale: 0.97,
             }}
           >
-            <span>Download Resume</span>
+            <span>View / Print Resume</span>
 
             <motion.span
               variants={{

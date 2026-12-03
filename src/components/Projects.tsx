@@ -21,6 +21,7 @@ type Project = {
   github: string;
   release?: string;
   status?: string;
+  caseStudy?: string;
 };
 
 const projects: Project[] = [
@@ -42,6 +43,7 @@ const projects: Project[] = [
     github: "https://github.com/kovochiisan/kovosfx",
     release: "https://github.com/kovochiisan/kovosfx/releases/tag/v0.3.0-beta",
     status: "Published beta · v0.3.0",
+    caseStudy: "/projects/kovosfx",
   },
   {
     number: "02",
@@ -49,6 +51,7 @@ const projects: Project[] = [
     description:
       "An IoT-based solar monitoring and control system developed as a capstone project for off-grid communities. The system monitors solar and battery parameters, provides automated load control, and supports real-time data transmission and notifications.",
     image: "/images/SmartSolarLogo.jpg",
+    caseStudy: "/projects/smart-solar",
     technologies: [
       "C++",
       "PHP",
@@ -66,6 +69,7 @@ const projects: Project[] = [
     description:
       "A responsive company website frontend prototype developed during an IT internship for a printing and advertising company, built to present the company's services and digital presence.",
     image: "/images/Kjo.jpg",
+    caseStudy: "/projects/kjo",
     technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     github: "https://github.com/kovochiisan",
   },
@@ -268,6 +272,7 @@ function ProjectCard({
         {/* PROJECT LINK */}
 
         <div className="project-links">
+        {project.caseStudy && <motion.a href={project.caseStudy} className="project-link" variants={itemVariants}>Case Study <ArrowUpRight size={16}/></motion.a>}
         <motion.a
           href={project.github}
           target="_blank"
@@ -275,7 +280,7 @@ function ProjectCard({
           className="project-link"
           variants={itemVariants}
         >
-          {project.release ? "Source Code" : "View Project"}
+          {project.release ? "Source Code" : "GitHub Profile"}
           <ArrowUpRight size={16} />
         </motion.a>
         {project.release && (

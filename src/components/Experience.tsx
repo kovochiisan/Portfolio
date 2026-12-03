@@ -107,6 +107,19 @@ export default function Experience() {
             }}
           />
 
+          <article className="v2-experience">
+            <p className="eyebrow">AUGUST 2026 – PRESENT · REMOTE, USA</p>
+            <h3>Freelance Real Estate Video Editor</h3>
+            <p className="v2-muted">Finrow Realty Estates · Orange County, California</p>
+            <p>Long-form YouTube content, property tours, neighborhood guides, market updates, and short-form social videos. Deliver polished edits with B-roll, captions, graphics, and sound design.</p>
+            <div className="project-stack"><span>Premiere Pro</span><span>4K video</span><span>Short-form editing</span></div>
+          </article>
+          <article className="v2-experience">
+            <p className="eyebrow">2026 · INDEPENDENT PROJECT</p>
+            <h3>Creator & Developer — KOVOSFX</h3>
+            <p>Built and published a Windows beta Premiere Pro sound effects extension with virtualized browsing, waveform previews, and timeline integration.</p>
+            <a className="project-link" href="/projects/kovosfx">View project ↗</a>
+          </article>
           {/* =========================
               SPECTRUM FILMS
           ========================== */}
